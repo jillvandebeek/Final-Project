@@ -17,7 +17,7 @@ Research done on 15 December 2026. Sources: the full Open Food Facts API documen
 | [07-greencart-build-plan.md](07-greencart-build-plan.md) | **How to build GreenCart**: architecture, each feature step by step, basket scoring, data model, caching, edge cases, build order |
 | [08-live-test-log.md](08-live-test-log.md) | Every live request I made and what it showed |
 | [09-agent-team-roles-and-skills.md](09-agent-team-roles-and-skills.md) | **Agent team for the proof of concept**: meta agent, orchestrator, business, domain, design, engineering and quality roles, with their skills |
-| [agents/](agents/) | Agent registry and the meta agent's change log (agent files live in `.claude/agents/`) |
+| [agents/](agents/) | Agent registry (names, personalities, skills, knowledge folders), skills and knowledge guide, skill evaluations and the meta agent's change log. Agents live in `.claude/agents/`, skills in `.claude/skills/`, knowledge folders in `.claude/agent-memory/` |
 | [samples/](samples/) | Real (trimmed) API responses |
 | [official-docs/](official-docs/) | Offline copy of every documentation page read, plus the OpenAPI files |
 

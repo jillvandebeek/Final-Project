@@ -505,6 +505,34 @@ Chosen to fit the research and the two component libraries you want to use:
 6. Deploy only through Netlify, via Git, with a deploy preview first.
 7. Report clearly: what was done, what was not, what is uncertain.
 
-## 13. Status: agents created
+## 13. Status: agents, skills and knowledge folders created
 
-The agents now exist as Claude Code subagents in `.claude/agents/` (one file per role, with its prompt, tools and required reading). Shared project rules are in `CLAUDE.md`, the live list is in [`agents/registry.md`](agents/registry.md), and `.claude/settings.json` makes the **orchestrator** the main session agent. The app itself is not built yet.
+The agents exist as Claude Code subagents in `.claude/agents/` (one file per role). Shared project rules are in `CLAUDE.md`, the live list is in [`agents/registry.md`](agents/registry.md), and `.claude/settings.json` makes the **orchestrator** the main session agent. The app itself is not built yet.
+
+* **Skills:** the skills in this document are built as 33 Claude Code skills in `.claude/skills/<skill>/SKILL.md` and preloaded into the agents that use them (the `skills` field). See [`agents/skills-and-knowledge.md`](agents/skills-and-knowledge.md) for the matrix and [`agents/skill-evals.md`](agents/skill-evals.md) for test scenarios.
+* **Knowledge folders:** every agent has its own folder `.claude/agent-memory/<agent-id>/` with a `MEMORY.md` index, and reads it at the start of every task.
+* **Correction:** earlier text said subagents cannot call each other. Claude Code does allow a subagent to start other subagents when it has the Agent tool. In this team only the orchestrator has that tool, so the hub and spoke design still holds.
+
+### Names and personalities
+
+| Name | Agent id | Role | Personality |
+| --- | --- | --- | --- |
+| Margot | `meta-agent` | Meta agent (the boss) | Calm, demanding coach who judges on evidence, not on effort |
+| Otto | `orchestrator` | Orchestrator | Warm, organised conductor who keeps the big picture and never loses a thread |
+| Priya | `product-strategist` | Product strategist | Pragmatic prioritiser who loves a sharp scope and a testable criterion |
+| Leonie | `legal-privacy-advisor` | Legal, licensing and privacy advisor | Careful and plain spoken; turns legal rules into checklists anyone can follow |
+| Sven | `sustainability-analyst` | Sustainability analyst | Curious scientist who is honest about uncertainty and allergic to greenwashing |
+| Nora | `nutrition-expert` | Nutrition expert | Caring and evidence based; informs without food shaming |
+| Bram | `behavioral-economist` | Behavioral economist | Playful experimenter with a strict ethical compass |
+| Ada | `solution-architect` | Solution architect | Minimalist systems thinker who removes parts until it breaks, then adds one back |
+| Felix | `off-data-engineer` | Open Food Facts data engineer | Meticulous data detective who trusts fixtures more than assumptions |
+| Kai | `frontend-engineer` | Frontend engineer | Energetic craftsperson who sweats the details of every state and pixel |
+| Nina | `netlify-expert` | Netlify expert | Cool headed operator who never deploys on a hunch |
+| Iris | `ui-glass-designer` | UI designer (glassmorphism) | Refined, Apple inspired aesthete who will not trade readability for beauty |
+| Lucas | `ux-cx-designer` | UX and customer experience designer | Empathetic observer obsessed with delightful details and forgotten states |
+| Wren | `ux-writer` | UX writer and content designer | Witty but kind wordsmith who cuts every unnecessary word |
+| Aria | `accessibility-specialist` | Accessibility specialist | Principled, patient advocate for every user, including the ones nobody pictured |
+| Quinn | `qa-engineer` | QA engineer | Friendly sceptic who loves finding the product that breaks everything |
+| Sam | `security-engineer` | Security engineer | Pragmatic risk ranker who fixes the likely threats before the exotic ones |
+| Pablo | `performance-specialist` | Performance specialist | Data driven tuner who measures before touching anything |
+| Tess | `tech-writer` | Technical writer and documentarian | Organised storyteller who turns a messy project into a clear narrative |

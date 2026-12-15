@@ -4,11 +4,14 @@ GreenCart is a sustainable grocery coach (proof of concept). Users search for a 
 
 ## The team
 
-The agent team is defined in `.claude/agents/` and documented in `docs/09-agent-team-roles-and-skills.md` and `docs/agents/registry.md`.
+The agent team is defined in `.claude/agents/` and documented in `docs/09-agent-team-roles-and-skills.md`, `docs/agents/registry.md` and `docs/agents/skills-and-knowledge.md`.
 
 * The user talks to the **orchestrator** only. The orchestrator delegates to the specialists.
 * The **meta-agent** supervises the team. It may rewrite, replace, create or retire agent files.
-* Specialists do not call each other. They hand work back to the orchestrator.
+* Specialists have no Agent tool, by design, so they do not call each other. They hand work back to the orchestrator.
+* Every agent has a human name and a personality (for example Otto the orchestrator, Margot the meta-agent). Personas change tone only, never facts or rules.
+* Skills live in `.claude/skills/<skill>/SKILL.md`; each agent preloads its own set through the `skills` field and can load others with the Skill tool.
+* Each agent has its own knowledge folder `.claude/agent-memory/<agent-id>/` (start with `MEMORY.md`) and reads it at the start of every task. Write only in your own folder.
 
 ## Source of truth
 
@@ -42,6 +45,8 @@ Vite + React + TypeScript, Tailwind CSS with shadcn/ui conventions, Motion for a
 | Architecture decisions | `docs/specs/adr/NNN-title.md` |
 | QA, security, accessibility, performance reports | `docs/reports/<type>-<yyyy-mm-dd>.md` |
 | Agent registry and meta-agent change log | `docs/agents/registry.md`, `docs/agents/changelog.md` |
+| Skills | `.claude/skills/<skill>/SKILL.md` |
+| Agent knowledge | `.claude/agent-memory/<agent-id>/` |
 | App code | repository root (`src/`, `netlify/functions/`, `tests/`) as defined by the architect |
 
 ## Working rules
