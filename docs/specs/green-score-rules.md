@@ -436,7 +436,7 @@ If after tier 3 fewer than 3 qualify: show what there is (1 or 2) with an intent
 
 `P` has no valid Green-Score: do not show "greener alternatives" (we cannot claim greener than unknown). Intent: we cannot compare because this product has no Green-Score. A list "rated products in the same category" without the word greener is a possible extra; I propose it to the orchestrator, not in the PoC.
 
-Why `MIN_GAIN_POINTS = 5`: the score is built from category averages and defaults for missing data, so a 1 or 2 point difference is within the uncertainty and would be an overstated "greener" claim. 5 points is the smallest documented adjustment step (origins default −5, packaging −2 to −15 aside) and keeps such marginal cases out. This is a judgment, not an OFF rule.
+Why `MIN_GAIN_POINTS = 5`: the score is built from category averages and default values for missing data (for example the −5 default for unknown origins), so a difference of 1 to 4 points can come from a single data gap and would be an overstated "greener" claim. This is a judgment, not an OFF rule; Bram may tune it, but it must stay ≥ 1 (strictly better).
 
 Cache: `alt:{category}:{country}` for 24 hours (doc 07 section 5), owned by Felix.
 
