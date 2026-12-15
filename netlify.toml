@@ -72,8 +72,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # camera=(self) keeps optional barcode scanning possible; nothing else is used.
-    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
+    # Camera scanning is not built in the first draft (no getUserMedia in src/), so camera=() for now.
+    # Change to camera=(self) in the same pull request that adds scanning (Sam, 2026-12-15).
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     X-Frame-Options = "DENY"
     # Owner of the lines below: Sam (security-engineer), finalised 2026-12-15 (docs/reports/security-2026-12-15.md).
     # Netlify serves every site over HTTPS; no includeSubDomains or preload (we do not own the parent domain).

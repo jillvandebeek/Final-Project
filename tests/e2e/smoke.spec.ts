@@ -46,7 +46,7 @@ test("About the scores page explains the basket method and the disclaimer (GC-08
   await expect(page.getByRole("heading", { level: 1, name: "About the scores" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "How the basket score works" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Data and licenses" })).toBeVisible();
-  await expect(page.getByRole("main")).toContainText(/experimental/);
+  await expect(page.getByRole("main")).toContainText(/experimental/i);
   await expect(page.getByRole("main")).toContainText(/estimate/i);
   await expectNoSeriousAxeViolations(page, "about");
 });
