@@ -75,10 +75,19 @@
     # camera=(self) keeps optional barcode scanning possible; nothing else is used.
     Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
     X-Frame-Options = "DENY"
-    # DRAFT by Nina, to be finalised by Sam (security-engineer).
-    # img-src: product photos (images.openfoodfacts.org) and official score badges
-    # (static.openfoodfacts.org). style-src 'unsafe-inline' is for Motion inline styles.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.openfoodfacts.org https://static.openfoodfacts.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    # Owner of the lines below: Sam (security-engineer), finalised 2026-12-15 (docs/reports/security-2026-12-15.md).
+    # Netlify serves every site over HTTPS; no includeSubDomains or preload (we do not own the parent domain).
+    Strict-Transport-Security = "max-age=31536000"
+    # External links use rel="noopener noreferrer"; nothing opens us in a popup.
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    # CSP:
+    # script-src 'self': the build has one external module script and no inline script (checked).
+    # style-src 'unsafe-inline': React style attributes and Motion inline styles. No style from other origins.
+    # img-src: product photos (images.openfoodfacts.org) and official badge SVGs (static.openfoodfacts.org).
+    #   Keep in sync with IMAGE_HOSTS in server/off/map.ts. No data: (nothing in the build needs it).
+    # connect-src 'self': the browser only calls our own /api/*, never Open Food Facts.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.openfoodfacts.org https://static.openfoodfacts.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 
 # Vite puts a content hash in every file name under /assets, so they never change.
 [[headers]]

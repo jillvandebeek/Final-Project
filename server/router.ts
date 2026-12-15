@@ -16,7 +16,16 @@ const PREFIXES = ["/api/", "/.netlify/functions/api/"];
 function routeSegments(pathname: string): string[] | null {
   const prefix = PREFIXES.find((p) => pathname.startsWith(p));
   if (!prefix) return null;
-  return pathname.slice(prefix.length).split("/").filter(Boolean).map(decodeURIComponent);
+  return pathname.slice(prefix.length).split("/").filter(Boolean).map(safeDecode);
+}
+
+/** Malformed percent encoding (for example "%E0%A4%A") gives a 400, not a 500 (security review 2026-12-15). */
+function safeDecode(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return "\u0000invalid";
+  }
 }
 
 export async function handleApiRequest(req: Request): Promise<Response> {

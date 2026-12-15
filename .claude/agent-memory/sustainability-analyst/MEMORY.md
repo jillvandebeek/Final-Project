@@ -20,3 +20,5 @@ Put a Markdown or text file in this folder (for example `notes-from-teacher.md`)
 * 2026-12-15 Pitfall: two "chocolate spread" products in the sort fixture are matched to Agribalyse "Crepe" (baseline 88) and rank first as alternatives.
 * 2026-12-15 Bio-Time gets 0 (not -5) for 100% unknown origins: always use the data value.
 * 2026-12-15 Decisions: MIN_GAIN 5 points, 4 markers (positive/negative/neutral/unknown), basket grade from rounded score, alternatives compared world vs world by default.
+* 2026-12-15 Claims review 1 (`docs/reports/claims-sustainability-2026-12-15.md`): approved with changes. Pitfall: a single "No effect" label for `neutral` is false for baseline C and packaging -6..-9; best swap must use `Alternative.scoreGain` (same basis), not alt world score minus item Belgian score. Live L5: with cc=be, v3.6 top level score is Belgian; world is `scores.world`.
+* 2026-12-15 Spec follow ups owed: 2.2 (Otto: show baseline row "no category data" instead of hiding), 4.6 (gain from alternatives list). Re-review after Wren/Kai fixes.

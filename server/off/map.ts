@@ -57,13 +57,18 @@ export function firstBrand(v: unknown): string | null {
   return t === null ? null : asText(t.split(",")[0]);
 }
 
-/** Only https images from an openfoodfacts.org host (no javascript: or third party URLs reach the UI). */
+/**
+ * Image hosts allowed in the CSP img-src (netlify.toml). Keep both lists in sync (security review 2026-12-15).
+ */
+export const IMAGE_HOSTS: readonly string[] = ["images.openfoodfacts.org", "static.openfoodfacts.org"];
+
+/** Only https images from an allow listed Open Food Facts host (no javascript: or third party URLs reach the UI). */
 export function safeImage(v: unknown): string | null {
   const t = asText(v);
   if (t === null) return null;
   try {
     const u = new URL(t);
-    return u.protocol === "https:" && (u.hostname === "openfoodfacts.org" || u.hostname.endsWith(".openfoodfacts.org"))
+    return u.protocol === "https:" && u.port === "" && u.username === "" && u.password === "" && IMAGE_HOSTS.includes(u.hostname)
       ? u.toString()
       : null;
   } catch {
