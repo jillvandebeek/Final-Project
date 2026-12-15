@@ -218,28 +218,6 @@
   box-shadow: 0 0 0 2px #ffffff;
 }
 
-/*
- * Short viewports (400% zoom on a laptop is about 320 by 225 CSS px, phones in landscape): the sticky
- * header and the fixed dock would cover more than half of the screen and hide focused content
- * (WCAG 1.4.10, 2.4.11). They scroll with the page instead. Aria, 2026-12-15; Iris to confirm the look.
- */
-@media (max-height: 480px) {
-  [data-shell="header"] {
-    position: static;
-  }
-  [data-shell="dock"] {
-    position: static;
-    margin: 0 12px 12px;
-  }
-  html {
-    scroll-padding-top: 16px;
-    scroll-padding-bottom: 16px;
-  }
-  main#main {
-    padding-bottom: 16px;
-  }
-}
-
 @keyframes gc-pulse {
   0%,
   100% {

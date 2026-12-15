@@ -41,11 +41,7 @@ export const QuantityStepper = forwardRef<HTMLDivElement, Props>(function Quanti
       tabIndex={-1}
       data-focus-target
       aria-label={groupLabel ?? copy.product.basketAction.stepperAria(name)}
-      /* Visible ring when focus lands on the group after "Add to basket" by keyboard (WCAG 2.4.7). Aria, 2026-12-15. */
-      className={cn(
-        "inline-flex h-11 items-center rounded-full border border-border-strong bg-input focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-        className,
-      )}
+      className={cn("inline-flex h-11 items-center rounded-full border border-border-strong bg-input", className)}
     >
       <button
         type="button"

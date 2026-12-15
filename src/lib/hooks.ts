@@ -50,8 +50,6 @@ export function useCountdown(seconds: number | null, resetKey: unknown): number 
 }
 
 let firstView = true;
-let initialPass = false;
-let hasNavigated = false;
 
 /**
  * Page title and focus management (ux-flows 7): on every route change the view h1 gets focus
@@ -68,21 +66,11 @@ export function useViewHeading(ref: RefObject<HTMLElement | null>, title: string
 
   useEffect(() => {
     if (navType === "PUSH" || navType === "REPLACE") window.scrollTo?.(0, 0);
-    // StrictMode runs this effect twice on the first page load; the second run happens in the same task,
-    // so `initialPass` keeps the skip link first in both runs. Aria, 2026-12-15.
     if (firstView) {
       firstView = false;
-      initialPass = true;
-      setTimeout(() => {
-        initialPass = false;
-      }, 0);
       return;
     }
-    if (initialPass) return;
-    hasNavigated = true;
     if (location.hash) return; // the view focuses the anchor target itself
-    // A form field the view focused on purpose ("Check the digits", "Find a product") keeps focus.
-    if ((document.activeElement as HTMLElement | null)?.dataset?.autofocus !== undefined) return;
     ref.current?.focus({ preventScroll: true });
   }, [location.key]);
 
@@ -91,11 +79,7 @@ export function useViewHeading(ref: RefObject<HTMLElement | null>, title: string
     if (prevKey.current === stateKey) return;
     prevKey.current = stateKey;
     const active = document.activeElement;
-    const onBody = !active || active === document.body;
-    // On a direct page load (no route change yet) a loading to loaded swap must not pull focus past
-    // the skip link. Aria, 2026-12-15.
-    if (onBody && !hasNavigated) return;
-    if (onBody || (active as HTMLElement).dataset?.viewHeading !== undefined) {
+    if (!active || active === document.body || (active as HTMLElement).dataset?.viewHeading !== undefined) {
       ref.current?.focus({ preventScroll: true });
     }
   }, [stateKey, ref]);
@@ -104,8 +88,6 @@ export function useViewHeading(ref: RefObject<HTMLElement | null>, title: string
 /** For tests: make the next view behave like a route change. */
 export function resetFirstViewForTests(value = true): void {
   firstView = value;
-  initialPass = false;
-  hasNavigated = !value;
 }
 
 /** Previous value of a prop or state. */

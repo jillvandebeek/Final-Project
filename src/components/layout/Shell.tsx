@@ -50,25 +50,6 @@ function CountBadge({ count }: { count: number }) {
   );
 }
 
-/**
- * Visible label stays first in the accessible name ("Basket, 2 products"), so the name contains the
- * visible text (WCAG 2.5.3). The count badge is aria-hidden; the spoken count is visually hidden text.
- * Aria, 2026-12-15.
- */
-function BasketCountText({ count }: { count: number }) {
-  if (count === 0) return null;
-  return <span className="sr-only">{copy.shell.basketNavCount(count)}</span>;
-}
-
-function BasketCount({ count }: { count: number }) {
-  return (
-    <>
-      <CountBadge count={count} />
-      <BasketCountText count={count} />
-    </>
-  );
-}
-
 const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: "/", label: copy.shell.nav.search, icon: "search", end: true },
   { to: "/basket", label: copy.shell.nav.basket, icon: "basket" },
@@ -78,7 +59,7 @@ const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
 export function SiteHeader() {
   const { count } = useBasket();
   return (
-    <header data-shell="header" className="glass-chrome sticky top-0 z-30 border-x-0 border-t-0">
+    <header className="glass-chrome sticky top-0 z-30 border-x-0 border-t-0">
       <div className="mx-auto flex h-[var(--header-h)] max-w-[1120px] items-center justify-between gap-4 px-4 md:px-6">
         <Link to="/" aria-label={copy.shell.wordmarkAria} className="flex min-h-11 items-center rounded-md text-title-sm font-bold text-ink">
           {copy.app.name}
@@ -90,6 +71,7 @@ export function SiteHeader() {
                 <NavLink
                   to={n.to}
                   end={n.end}
+                  aria-label={n.to === "/basket" ? copy.shell.basketNavAria(count) : undefined}
                   className={({ isActive }) =>
                     cn(
                       "flex min-h-11 items-center gap-2 rounded-full px-3 text-body-sm font-medium",
@@ -98,7 +80,7 @@ export function SiteHeader() {
                   }
                 >
                   {n.label}
-                  {n.to === "/basket" && <BasketCount count={count} />}
+                  {n.to === "/basket" && <CountBadge count={count} />}
                 </NavLink>
               </li>
             ))}
@@ -121,7 +103,6 @@ export function BottomDock() {
   const { count } = useBasket();
   return (
     <nav
-      data-shell="dock"
       aria-label={copy.shell.navAria}
       className="glass-chrome fixed inset-x-3 z-30 rounded-xl bottom-[calc(12px+env(safe-area-inset-bottom))] sm:hidden"
     >
@@ -131,6 +112,7 @@ export function BottomDock() {
             <NavLink
               to={n.to}
               end={n.end}
+              aria-label={n.to === "/basket" ? copy.shell.basketNavAria(count) : undefined}
               className={({ isActive }) =>
                 cn(
                   "relative flex min-h-12 min-w-16 flex-col items-center justify-center gap-0.5 rounded-full px-3 text-caption",
@@ -147,7 +129,6 @@ export function BottomDock() {
                 )}
               </span>
               {n.label}
-              {n.to === "/basket" && <BasketCountText count={count} />}
             </NavLink>
           </li>
         ))}

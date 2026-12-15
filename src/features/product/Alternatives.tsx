@@ -102,22 +102,10 @@ function AlternativeCard({ a, product, index }: { a: Alternative; product: Produ
   const fromGrade = product.green.grade ?? product.green.display.grade;
   const groups = a.extraLabels.flatMap((g) => (GROUP_KEY[g] ? [alt.card.labelGroups[GROUP_KEY[g]]] : []));
 
-  // "Swapped" turns into a "View basket" link after 2 s. The button it replaces may hold focus, so
-  // focus moves to the link instead of falling back to <body> (WCAG 2.4.3, ux-flows D1a). Aria, 2026-12-15.
-  const doneRef = useRef<HTMLAnchorElement>(null);
-  const focusDone = useRef(false);
   useEffect(() => {
     if (state !== "swapped") return;
-    const t = setTimeout(() => {
-      focusDone.current = document.activeElement === btnRef.current;
-      setState("done");
-    }, 2000);
+    const t = setTimeout(() => setState("done"), 2000);
     return () => clearTimeout(t);
-  }, [state]);
-  useEffect(() => {
-    if (state !== "done" || !focusDone.current) return;
-    focusDone.current = false;
-    doneRef.current?.focus();
   }, [state]);
 
   const load = async () => {
@@ -128,8 +116,6 @@ function AlternativeCard({ a, product, index }: { a: Alternative; product: Produ
     } catch {
       setFailed(true);
       setState("idle");
-      // The inline message appears away from the focused button, so it is also announced (WCAG 4.1.3). Aria, 2026-12-15.
-      announce(alt.P12.title);
       return null;
     }
   };
@@ -212,7 +198,7 @@ function AlternativeCard({ a, product, index }: { a: Alternative; product: Produ
           {alt.card.view}
         </ButtonLink>
         {state === "done" ? (
-          <ButtonLink ref={doneRef} to="/basket" className="flex-1 whitespace-nowrap">
+          <ButtonLink to="/basket" className="flex-1 whitespace-nowrap">
             {alt.card.viewBasket}
           </ButtonLink>
         ) : currentItem || state === "swapped" ? (
