@@ -505,6 +505,6 @@ Chosen to fit the research and the two component libraries you want to use:
 6. Deploy only through Netlify, via Git, with a deploy preview first.
 7. Report clearly: what was done, what was not, what is uncertain.
 
-## 13. Next step (not done yet)
+## 13. Status: agents created
 
-When you are ready, the next step is to turn these role cards into actual agent definitions (for example Claude Code subagents in `.claude/agents/`, each with its prompt, tools and required reading) and then start the build with the orchestrator.
+The agents now exist as Claude Code subagents in `.claude/agents/` (one file per role, with its prompt, tools and required reading). Shared project rules are in `CLAUDE.md`, the live list is in [`agents/registry.md`](agents/registry.md), and `.claude/settings.json` makes the **orchestrator** the main session agent. The app itself is not built yet.
