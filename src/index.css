@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens follow shadcn/ui conventions (CSS variables mapped into Tailwind with @theme inline).
+ * Placeholder values only: Iris (ui-glass-designer) owns the real palette, glass surfaces and grade colours.
+ */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.98 0.01 150);
+  --foreground: oklch(0.22 0.03 150);
+  --muted: oklch(0.94 0.01 150);
+  --muted-foreground: oklch(0.45 0.02 150);
+  --primary: oklch(0.52 0.13 150);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.01 150);
+  --ring: oklch(0.52 0.13 150);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}

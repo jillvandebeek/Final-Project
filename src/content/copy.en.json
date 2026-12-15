@@ -1,0 +1,16 @@
+{
+  "app": {
+    "name": "GreenCart",
+    "tagline": "Find greener groceries, one product at a time."
+  },
+  "footer": {
+    "attribution": "Product data from Open Food Facts (openfoodfacts.org), available under the Open Database License. Images CC BY-SA.",
+    "attributionLinkLabel": "Open Food Facts",
+    "greenScoreDisclaimer": "The Green-Score was initially developed for France and it is being extended to other European countries. The formula is subject to change as it is regularly improved.",
+    "dataDisclaimer": "Data is added by volunteers and may be incomplete or wrong."
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "backHome": "Back to the start page"
+  }
+}

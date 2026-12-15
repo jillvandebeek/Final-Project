@@ -1,0 +1,110 @@
+/**
+ * Exact Open Food Facts requests used by GreenCart (owner: Felix; seeded by Ada from docs).
+ * Every endpoint, parameter and field below is taken from docs/02, docs/03 and docs/07.
+ * Do not add fields that are not documented there (CLAUDE.md: never invent fields).
+ */
+import type { ServerConfig } from "../config";
+
+/** v3.6 product read (doc 07 section 3.1, doc 02 "Recommended fields"). Returns environmental_score_* names. */
+export const PRODUCT_FIELDS = [
+  "code",
+  "product_name",
+  "brands",
+  "quantity",
+  "product_quantity",
+  "image_front_small_url",
+  "categories_tags",
+  "labels_tags",
+  "origins_tags",
+  "packagings",
+  "packaging_tags",
+  "environmental_score_grade",
+  "environmental_score_score",
+  "environmental_score_data.status",
+  "environmental_score_data.adjustments",
+  "environmental_score_data.agribalyse",
+  "environmental_score_data.missing",
+  "environmental_score_data.missing_data_warning",
+  "environmental_score_data.grades",
+  "environmental_score_data.scores",
+  "nutriscore_grade",
+  "nutriscore_score",
+  "nutrient_levels",
+  "nova_group",
+  "allergens_tags",
+  "ingredients_analysis_tags",
+  "states_tags",
+  "misc_tags",
+] as const;
+
+/** Legacy full text search (doc 07 section 3.2, doc 03). Returns ecoscore_* names. */
+export const SEARCH_FIELDS = [
+  "code",
+  "product_name",
+  "brands",
+  "quantity",
+  "product_quantity",
+  "ecoscore_grade",
+  "ecoscore_score",
+  "nutriscore_grade",
+  "image_front_small_url",
+  "labels_tags",
+] as const;
+
+/** v2 structured search for alternatives (doc 07 section 3.5). Returns ecoscore_* names. */
+export const ALTERNATIVES_FIELDS = [
+  "code",
+  "product_name",
+  "brands",
+  "quantity",
+  "product_quantity",
+  "ecoscore_grade",
+  "ecoscore_score",
+  "nutriscore_grade",
+  "image_front_small_url",
+  "labels_tags",
+] as const;
+
+export const ALTERNATIVES_PAGE_SIZE = 50;
+
+/** GET /api/v3.6/product/{code}.json?fields=...&cc=be&lc=en  (404 = not found). */
+export function productUrl(cfg: ServerConfig, code: string): string {
+  const u = new URL(`/api/v3.6/product/${encodeURIComponent(code)}.json`, cfg.offBaseUrl);
+  u.searchParams.set("fields", PRODUCT_FIELDS.join(","));
+  u.searchParams.set("cc", cfg.country);
+  u.searchParams.set("lc", cfg.language);
+  return u.toString();
+}
+
+/** GET /cgi/search.pl?search_terms=...&search_simple=1&action=process&json=1&page_size=..&fields=... */
+export function searchUrl(cfg: ServerConfig, query: string, pageSize: number): string {
+  const u = new URL("/cgi/search.pl", cfg.offBaseUrl);
+  u.searchParams.set("search_terms", query);
+  u.searchParams.set("search_simple", "1");
+  u.searchParams.set("action", "process");
+  u.searchParams.set("json", "1");
+  u.searchParams.set("page_size", String(pageSize));
+  u.searchParams.set("fields", SEARCH_FIELDS.join(","));
+  return u.toString();
+}
+
+/**
+ * GET /api/v2/search?categories_tags={cat}[&countries_tags=en:belgium]&page_size=50&fields=...
+ * One simple filter only: no "|" OR filters, no ecoscore_tags, no sort_by (doc 03 live findings).
+ */
+export function alternativesUrl(cfg: ServerConfig, category: string, belgiumOnly: boolean): string {
+  const u = new URL("/api/v2/search", cfg.offBaseUrl);
+  u.searchParams.set("categories_tags", category);
+  if (belgiumOnly) u.searchParams.set("countries_tags", "en:belgium");
+  u.searchParams.set("page_size", String(ALTERNATIVES_PAGE_SIZE));
+  u.searchParams.set("fields", ALTERNATIVES_FIELDS.join(","));
+  return u.toString();
+}
+
+/** Attribution link (doc 06). */
+export function offProductPage(code: string): string {
+  return `https://world.openfoodfacts.org/product/${encodeURIComponent(code)}`;
+}
+
+/** Category tags we accept in an upstream URL (building-netlify-functions skill). */
+export const CATEGORY_TAG_PATTERN = /^en:[a-z0-9-]+$/;
