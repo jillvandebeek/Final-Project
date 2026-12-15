@@ -1,0 +1,358 @@
+{
+  "code": "3017624010701",
+  "errors": [],
+  "product": {
+    "attribute_groups": [
+      {
+        "attributes": [
+          {
+            "description": "",
+            "description_short": "Lower nutritional quality",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/nutriscore-e-new-en.svg",
+            "id": "nutriscore",
+            "match": 8.77272727272727,
+            "name": "Nutri-Score",
+            "panel_id": "nutriscore_2023",
+            "status": "known",
+            "title": "Nutri-Score E"
+          },
+          {
+            "description_short": "0.107 g / 100 g",
+            "grade": "a",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/nutrient-level-salt-low.svg",
+            "id": "low_salt",
+            "match": 92.8333333333333,
+            "name": "Salt",
+            "panel_id": "nutrient_level_salt",
+            "status": "known",
+            "title": "Salt in low quantity"
+          },
+          {
+            "description_short": "30.9 g / 100 g",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/nutrient-level-fat-high.svg",
+            "id": "low_fat",
+            "match": 9.1,
+            "name": "Fat",
+            "panel_id": "nutrient_level_fat",
+            "status": "known",
+            "title": "Fat in high quantity"
+          },
+          {
+            "description_short": "56.3 g / 100 g",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/nutrient-level-sugars-high.svg",
+            "id": "low_sugars",
+            "match": 0,
+            "name": "Sugars",
+            "panel_id": "nutrient_level_sugars",
+            "status": "known",
+            "title": "Sugars in high quantity"
+          },
+          {
+            "description_short": "10.6 g / 100 g",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/nutrient-level-saturated-fat-high.svg",
+            "id": "low_saturated_fat",
+            "match": 0,
+            "name": "Saturated fat",
+            "panel_id": "nutrient_level_saturated-fat",
+            "status": "known",
+            "title": "Saturated fat in high quantity"
+          }
+        ],
+        "id": "nutritional_quality",
+        "name": "Nutritional quality"
+      },
+      {
+        "attributes": [
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "a",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/no-gluten.svg",
+            "id": "allergens_no_gluten",
+            "match": 100,
+            "name": "Gluten",
+            "status": "known",
+            "title": "Does not contain: gluten"
+          },
+          {
+            "debug": "en:milk in traces",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/may-contain-milk.svg",
+            "id": "allergens_no_milk",
+            "match": 20,
+            "name": "Milk",
+            "status": "known",
+            "title": "May contain: milk"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/eggs-content-unknown.svg",
+            "id": "allergens_no_eggs",
+            "name": "Eggs",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: eggs"
+          },
+          {
+            "debug": "en:nuts in allergens",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/contains-nuts.svg",
+            "id": "allergens_no_nuts",
+            "match": 0,
+            "name": "Nuts",
+            "status": "known",
+            "title": "Contains: nuts"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/peanuts-content-unknown.svg",
+            "id": "allergens_no_peanuts",
+            "name": "Peanuts",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: peanuts"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/sesame-seeds-content-unknown.svg",
+            "id": "allergens_no_sesame_seeds",
+            "name": "Sesame seeds",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: sesame seeds"
+          },
+          {
+            "debug": "en:soybeans in traces",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/may-contain-soybeans.svg",
+            "id": "allergens_no_soybeans",
+            "match": 20,
+            "name": "Soybeans",
+            "status": "known",
+            "title": "May contain: soybeans"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/celery-content-unknown.svg",
+            "id": "allergens_no_celery",
+            "name": "Celery",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: celery"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/mustard-content-unknown.svg",
+            "id": "allergens_no_mustard",
+            "name": "Mustard",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: mustard"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/lupin-content-unknown.svg",
+            "id": "allergens_no_lupin",
+            "name": "Lupin",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: lupin"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/fish-content-unknown.svg",
+            "id": "allergens_no_fish",
+            "name": "Fish",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: fish"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/crustaceans-content-unknown.svg",
+            "id": "allergens_no_crustaceans",
+            "name": "Crustaceans",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: crustaceans"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/molluscs-content-unknown.svg",
+            "id": "allergens_no_molluscs",
+            "name": "Molluscs",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: molluscs"
+          },
+          {
+            "debug": "too many unknown ingredients: 7 ingredients (6 unknown)",
+            "description_short": "Some ingredients were not recognized",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/sulphur-dioxide-and-sulphites-content-unknown.svg",
+            "id": "allergens_no_sulphur_dioxide_and_sulphites",
+            "name": "Sulphur dioxide and sulphites",
+            "panel_id": "ingredients_analysis_details",
+            "status": "unknown",
+            "title": "Presence unknown: sulphur dioxide and sulphites"
+          }
+        ],
+        "id": "allergens",
+        "name": "Allergens",
+        "warning": "There is always a possibility that data about allergens may be missing, incomplete, incorrect or that the product's composition has changed. If you are allergic, always check the information on the actual product packaging."
+      },
+      {
+        "attributes": [
+          {
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/vegan-status-unknown.svg",
+            "id": "vegan",
+            "name": "Vegan",
+            "panel_id": "ingredients_analysis_en:vegan-status-unknown",
+            "status": "unknown",
+            "title": "Vegan status unknown"
+          },
+          {
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/vegetarian-status-unknown.svg",
+            "id": "vegetarian",
+            "name": "Vegetarian",
+            "panel_id": "ingredients_analysis_en:vegetarian-status-unknown",
+            "status": "unknown",
+            "title": "Vegetarian status unknown"
+          },
+          {
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/palm-oil-content-unknown.svg",
+            "id": "palm_oil_free",
+            "name": "Palm oil free",
+            "panel_id": "ingredients_analysis_en:palm-oil-content-unknown",
+            "status": "unknown",
+            "title": "Palm oil content unknown"
+          }
+        ],
+        "id": "ingredients_analysis",
+        "name": "Ingredients",
+        "warning": "Those preferences are based on Open Food Facts' understanding of the ingredient list and there is always a possibility that it may not be accurate or complete, always check the product yourself."
+      },
+      {
+        "attributes": [
+          {
+            "description": "We could not recognize some of the ingredients and determine the NOVA group.",
+            "description_short": "Food processing level unknown",
+            "grade": "unknown",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/nova-group-unknown.svg",
+            "id": "nova",
+            "match": 0,
+            "name": "NOVA group",
+            "panel_id": "nova",
+            "status": "unknown",
+            "title": "NOVA not computed"
+          },
+          {
+            "grade": "a",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/0-additives.svg",
+            "id": "additives",
+            "match": 100,
+            "name": "Additives",
+            "panel_id": "ingredients_analysis",
+            "status": "known",
+            "title": "Without additives"
+          }
+        ],
+        "id": "processing",
+        "name": "Food processing"
+      },
+      {
+        "attributes": [
+          {
+            "description": "",
+            "description_short": "High environmental impact",
+            "grade": "d",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/green-score-d.svg",
+            "id": "ecoscore",
+            "match": 35,
+            "name": "Green-Score",
+            "panel_id": "environmental_score",
+            "status": "known",
+            "title": "Green-Score D"
+          },
+          {
+            "description": "No ingredient associated with a deforestation risk.",
+            "description_short": "No deforestation risk",
+            "grade": "a",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/forest-footprint-2026-white-bg-a.svg",
+            "id": "forest_footprint",
+            "match": 100,
+            "name": "Forest Footprint",
+            "panel_id": "forest_footprint",
+            "status": "known",
+            "title": "Forest Footprint A"
+          }
+        ],
+        "id": "environment",
+        "name": "Environment"
+      },
+      {
+        "attributes": [
+          {
+            "description": "Organic farming aims to protect the environment and to conserve biodiversity by prohibiting or limiting the use of synthetic fertilizers, pesticides and food additives.",
+            "description_short": "Organic products promote ecological sustainability and biodiversity.",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/not-organic.svg",
+            "id": "labels_organic",
+            "match": 0,
+            "name": "Organic farming",
+            "status": "known",
+            "title": "Not an organic product"
+          },
+          {
+            "description": "When you buy fair trade products, producers in developing countries are paid an higher and fairer price, which helps them improve and sustain higher social and often environmental standards.",
+            "description_short": "Fair trade products help producers in developing countries.",
+            "grade": "e",
+            "icon_url": "https://static.openfoodfacts.org/images/attributes/dist/not-fair-trade.svg",
+            "id": "labels_fair_trade",
+            "match": 0,
+            "name": "Fair trade",
+            "status": "known",
+            "title": "Not a fair trade product"
+          }
+        ],
+        "id": "labels",
+        "name": "Labels"
+      }
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

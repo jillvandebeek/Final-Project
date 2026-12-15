@@ -1,0 +1,1197 @@
+{
+  "count": 334,
+  "page": 1,
+  "page_count": 8,
+  "page_size": 8,
+  "products": [
+    {
+      "code": "6347402617066",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 0,
+                "origin": "en:unknown",
+                "percent": 100,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": -5,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:unknown"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": -5,
+            "values": {
+              "be": -5,
+              "fr": -5,
+              "nl": -5,
+              "world": -5,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "warning": "origins_are_100_percent_unknown"
+          },
+          "packaging": {
+            "value": -15,
+            "warning": "packaging_data_missing"
+          },
+          "production_system": {
+            "labels": [],
+            "value": 0,
+            "warning": "no_label"
+          },
+          "threatened_species": {
+            "warning": "ingredients_missing"
+          }
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "23821",
+          "co2_agriculture": 0.96313246,
+          "co2_consumption": 0,
+          "co2_distribution": 0.019437894,
+          "co2_packaging": 0.28122774,
+          "co2_processing": 0.21510898,
+          "co2_total": 1.605787324,
+          "co2_transportation": 0.12688025,
+          "code": "23821",
+          "dqr": "2.8",
+          "ef_agriculture": 0.13862073,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0047895045,
+          "ef_packaging": 0.023590501,
+          "ef_processing": 0.037028908,
+          "ef_total": 0.2141626525,
+          "ef_transportation": 0.010133009,
+          "is_beverage": 0,
+          "name_en": "Crepe, filled with chocolate or chocolate and hazelnut spread, home-made",
+          "name_fr": "Crêpe maison, fourrée au chocolat ou à la pâte à tartiner chocolat et noisettes",
+          "score": 88,
+          "version": "3.1.1"
+        },
+        "grade": "b",
+        "grades": {
+          "be": "b",
+          "fr": "b",
+          "nl": "b",
+          "world": "b",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "ingredients": 1,
+          "labels": 1,
+          "origins": 1,
+          "packagings": 1
+        },
+        "missing_data_warning": 1,
+        "missing_key_data": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 8.7770996,
+            "co2_consumption": 0,
+            "co2_distribution": 0.014104999,
+            "co2_packaging": 0.18864842,
+            "co2_processing": 0.69167973,
+            "co2_total": 9.8742343,
+            "co2_transportation": 0.19708507,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.61477708,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0045906531,
+            "ef_packaging": 0.020453714,
+            "ef_processing": 0.085674643,
+            "ef_total": 0.74366703,
+            "ef_transportation": 0.017824104,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 40
+          },
+          "grade": "d",
+          "score": 20
+        },
+        "score": 68,
+        "scores": {
+          "be": 68,
+          "fr": 68,
+          "nl": 68,
+          "world": 68,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 68,
+      "product_name": "Pate a tartiner chocolat noisette"
+    },
+    {
+      "code": "6347401935888",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 0,
+                "origin": "en:unknown",
+                "percent": 100,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": -5,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:unknown"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": -5,
+            "values": {
+              "be": -5,
+              "fr": -5,
+              "nl": -5,
+              "world": -5,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "warning": "origins_are_100_percent_unknown"
+          },
+          "packaging": {
+            "value": -15,
+            "warning": "packaging_data_missing"
+          },
+          "production_system": {
+            "labels": [],
+            "value": 0,
+            "warning": "no_label"
+          },
+          "threatened_species": {
+            "warning": "ingredients_missing"
+          }
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "23821",
+          "co2_agriculture": 0.96313246,
+          "co2_consumption": 0,
+          "co2_distribution": 0.019437894,
+          "co2_packaging": 0.28122774,
+          "co2_processing": 0.21510898,
+          "co2_total": 1.605787324,
+          "co2_transportation": 0.12688025,
+          "code": "23821",
+          "dqr": "2.8",
+          "ef_agriculture": 0.13862073,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0047895045,
+          "ef_packaging": 0.023590501,
+          "ef_processing": 0.037028908,
+          "ef_total": 0.2141626525,
+          "ef_transportation": 0.010133009,
+          "is_beverage": 0,
+          "name_en": "Crepe, filled with chocolate or chocolate and hazelnut spread, home-made",
+          "name_fr": "Crêpe maison, fourrée au chocolat ou à la pâte à tartiner chocolat et noisettes",
+          "score": 88,
+          "version": "3.1.1"
+        },
+        "grade": "b",
+        "grades": {
+          "be": "b",
+          "fr": "b",
+          "nl": "b",
+          "world": "b",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "ingredients": 1,
+          "labels": 1,
+          "origins": 1,
+          "packagings": 1
+        },
+        "missing_data_warning": 1,
+        "missing_key_data": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 8.7770996,
+            "co2_consumption": 0,
+            "co2_distribution": 0.014104999,
+            "co2_packaging": 0.18864842,
+            "co2_processing": 0.69167973,
+            "co2_total": 9.8742343,
+            "co2_transportation": 0.19708507,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.61477708,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0045906531,
+            "ef_packaging": 0.020453714,
+            "ef_processing": 0.085674643,
+            "ef_total": 0.74366703,
+            "ef_transportation": 0.017824104,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 40
+          },
+          "grade": "d",
+          "score": 20
+        },
+        "score": 68,
+        "scores": {
+          "be": 68,
+          "fr": 68,
+          "nl": 68,
+          "world": 68,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 68,
+      "product_name": "Pâte à tartiner chocolat noisette"
+    },
+    {
+      "code": "5419980032621",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 68,
+                "origin": "en:italy",
+                "percent": 89.63,
+                "transportation_score": 0
+              },
+              {
+                "epi_score": 0,
+                "origin": "en:madagascar",
+                "percent": 9.8,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": 0,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:italy",
+              "en:madagascar"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 25.5721,
+              "fr": 48.4002,
+              "nl": 18.4017,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 4,
+              "fr": 7,
+              "nl": 3,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": 0,
+            "values": {
+              "be": 4,
+              "fr": 7,
+              "nl": 3,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            }
+          },
+          "packaging": {
+            "non_recyclable_and_non_biodegradable_materials": 0,
+            "packagings": [
+              {
+                "environmental_score_material_score": 81,
+                "environmental_score_shape_ratio": 1,
+                "food_contact": 1,
+                "material": "en:glass",
+                "shape": "en:jar"
+              }
+            ],
+            "score": 81,
+            "value": -2,
+            "warning": "unscored_shape"
+          },
+          "production_system": {
+            "labels": [
+              "en:eu-organic"
+            ],
+            "value": 15
+          },
+          "threatened_species": {}
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "co2_agriculture": 8.05,
+          "co2_consumption": 0,
+          "co2_distribution": 0.0209,
+          "co2_packaging": 0.49,
+          "co2_processing": 0.261,
+          "co2_total": 9.11,
+          "co2_transportation": 0.295,
+          "code": "31032",
+          "dqr": "1.5573076014188938",
+          "ef_agriculture": 0.589,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0049,
+          "ef_packaging": 0.0389,
+          "ef_processing": 0.0424,
+          "ef_total": 0.7,
+          "ef_transportation": 0.0245,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 42,
+          "version": "3.2"
+        },
+        "grade": "c",
+        "grades": {
+          "be": "c",
+          "fr": "b",
+          "nl": "c",
+          "world": "c",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "packagings": 1
+        },
+        "missing_data_warning": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 6.8500101,
+            "co2_consumption": 0,
+            "co2_distribution": 0.017263204,
+            "co2_packaging": 0.17071537,
+            "co2_processing": 0.3052603,
+            "co2_total": 7.564940134,
+            "co2_transportation": 0.22169116,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.44346677,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0046101581,
+            "ef_packaging": 0.018565697,
+            "ef_processing": 0.047606624,
+            "ef_total": 0.5347352491,
+            "ef_transportation": 0.020486,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 51,
+            "version": "3.1.1"
+          },
+          "grade": "b",
+          "score": 71
+        },
+        "score": 55,
+        "scores": {
+          "be": 59,
+          "fr": 62,
+          "nl": 58,
+          "world": 55,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 55,
+      "product_name": "Noisettes Chocolat"
+    },
+    {
+      "code": "5400141101607",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 0,
+                "origin": "en:unknown",
+                "percent": 100,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": 0,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:unknown"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": 0,
+            "values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "warning": "origins_are_100_percent_unknown"
+          },
+          "packaging": {
+            "non_recyclable_and_non_biodegradable_materials": 0,
+            "packagings": [
+              {
+                "environmental_score_material_score": 0,
+                "environmental_score_shape_ratio": 1,
+                "material": "en:unknown",
+                "shape": "en:jar"
+              }
+            ],
+            "score": 0,
+            "value": -10,
+            "warning": "unscored_shape"
+          },
+          "production_system": {
+            "labels": [
+              "en:eu-organic",
+              "en:fairtrade-international"
+            ],
+            "value": 20
+          },
+          "threatened_species": {
+            "warning": "ingredients_missing"
+          }
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "agribalyse_proxy_food_code": "31032",
+          "co2_agriculture": 6.8500101,
+          "co2_consumption": 0,
+          "co2_distribution": 0.017263204,
+          "co2_packaging": 0.17071537,
+          "co2_processing": 0.3052603,
+          "co2_total": 7.564940134,
+          "co2_transportation": 0.22169116,
+          "code": "31032",
+          "dqr": "2.54",
+          "ef_agriculture": 0.44346677,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0046101581,
+          "ef_packaging": 0.018565697,
+          "ef_processing": 0.047606624,
+          "ef_total": 0.5347352491,
+          "ef_transportation": 0.020486,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 51,
+          "version": "3.1.1"
+        },
+        "grade": "b",
+        "grades": {
+          "be": "b",
+          "fr": "b",
+          "nl": "b",
+          "world": "b",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "ingredients": 1,
+          "origins": 1,
+          "packagings": 1
+        },
+        "missing_data_warning": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 8.7770996,
+            "co2_consumption": 0,
+            "co2_distribution": 0.014104999,
+            "co2_packaging": 0.18864842,
+            "co2_processing": 0.69167973,
+            "co2_total": 9.8742343,
+            "co2_transportation": 0.19708507,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.61477708,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0045906531,
+            "ef_packaging": 0.020453714,
+            "ef_processing": 0.085674643,
+            "ef_total": 0.74366703,
+            "ef_transportation": 0.017824104,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 40
+          },
+          "grade": "c",
+          "score": 40
+        },
+        "score": 61,
+        "scores": {
+          "be": 61,
+          "fr": 61,
+          "nl": 61,
+          "world": 61,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 61,
+      "product_name": "Pâte à tartiner aux noisettes"
+    },
+    {
+      "code": "5400164164009",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 16,
+                "origin": "en:costa-rica",
+                "percent": 50.61,
+                "transportation_score": 0
+              },
+              {
+                "epi_score": 50,
+                "origin": "en:cote-d-ivoire",
+                "percent": 50.61,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": 0,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:costa-rica",
+              "en:cote-d-ivoire"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 18.2196,
+              "fr": 37.4514,
+              "nl": 17.7135,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 3,
+              "fr": 6,
+              "nl": 3,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": 0,
+            "values": {
+              "be": 3,
+              "fr": 6,
+              "nl": 3,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            }
+          },
+          "packaging": {
+            "non_recyclable_and_non_biodegradable_materials": 0,
+            "packagings": [
+              {
+                "environmental_score_material_score": 81,
+                "environmental_score_shape_ratio": 1,
+                "food_contact": 1,
+                "material": "en:glass",
+                "shape": "en:pot"
+              }
+            ],
+            "score": 81,
+            "value": -2
+          },
+          "production_system": {
+            "labels": [
+              "fr:ab-agriculture-biologique",
+              "en:eu-organic",
+              "en:fairtrade-international"
+            ],
+            "value": 20
+          },
+          "threatened_species": {
+            "ingredient": "en:palm-oil",
+            "value": -10
+          }
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "agribalyse_proxy_food_code": "31032",
+          "co2_agriculture": 8.05,
+          "co2_consumption": 0,
+          "co2_distribution": 0.0209,
+          "co2_packaging": 0.49,
+          "co2_processing": 0.261,
+          "co2_total": 9.11,
+          "co2_transportation": 0.295,
+          "code": "31032",
+          "dqr": "1.5573076014188938",
+          "ef_agriculture": 0.589,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0049,
+          "ef_packaging": 0.0389,
+          "ef_processing": 0.0424,
+          "ef_total": 0.7,
+          "ef_transportation": 0.0245,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 42,
+          "version": "3.2"
+        },
+        "grade": "c",
+        "grades": {
+          "be": "c",
+          "fr": "c",
+          "nl": "c",
+          "world": "c",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 6.8500101,
+            "co2_consumption": 0,
+            "co2_distribution": 0.017263204,
+            "co2_packaging": 0.17071537,
+            "co2_processing": 0.3052603,
+            "co2_total": 7.564940134,
+            "co2_transportation": 0.22169116,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.44346677,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0046101581,
+            "ef_packaging": 0.018565697,
+            "ef_processing": 0.047606624,
+            "ef_total": 0.5347352491,
+            "ef_transportation": 0.020486,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 51,
+            "version": "3.1.1"
+          },
+          "grade": "b",
+          "score": 65
+        },
+        "score": 50,
+        "scores": {
+          "be": 53,
+          "fr": 56,
+          "nl": 53,
+          "world": 50,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 50,
+      "product_name": "Oxfam Choco nut"
+    },
+    {
+      "code": "5411146223867",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 0,
+                "origin": "en:unknown",
+                "percent": 100,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": 0,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:unknown"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": 0,
+            "values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "warning": "origins_are_100_percent_unknown"
+          },
+          "packaging": {
+            "non_recyclable_and_non_biodegradable_materials": 0,
+            "packagings": [
+              {
+                "environmental_score_material_score": 81,
+                "environmental_score_shape_ratio": 1,
+                "food_contact": 1,
+                "material": "en:glass",
+                "shape": "en:pot"
+              }
+            ],
+            "score": 81,
+            "value": -2
+          },
+          "production_system": {
+            "labels": [
+              "en:eu-organic"
+            ],
+            "value": 15
+          },
+          "threatened_species": {
+            "warning": "ingredients_missing"
+          }
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "agribalyse_proxy_food_code": "31032",
+          "co2_agriculture": 8.05,
+          "co2_consumption": 0,
+          "co2_distribution": 0.0209,
+          "co2_packaging": 0.49,
+          "co2_processing": 0.261,
+          "co2_total": 9.11,
+          "co2_transportation": 0.295,
+          "code": "31032",
+          "dqr": "1.5573076014188938",
+          "ef_agriculture": 0.589,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0049,
+          "ef_packaging": 0.0389,
+          "ef_processing": 0.0424,
+          "ef_total": 0.7,
+          "ef_transportation": 0.0245,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 42,
+          "version": "3.2"
+        },
+        "grade": "c",
+        "grades": {
+          "be": "c",
+          "fr": "c",
+          "nl": "c",
+          "world": "c",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "ingredients": 1,
+          "origins": 1
+        },
+        "missing_data_warning": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 6.8500101,
+            "co2_consumption": 0,
+            "co2_distribution": 0.017263204,
+            "co2_packaging": 0.17071537,
+            "co2_processing": 0.3052603,
+            "co2_total": 7.564940134,
+            "co2_transportation": 0.22169116,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.44346677,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0046101581,
+            "ef_packaging": 0.018565697,
+            "ef_processing": 0.047606624,
+            "ef_total": 0.5347352491,
+            "ef_transportation": 0.020486,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 51,
+            "version": "3.1.1"
+          },
+          "grade": "b",
+          "score": 64
+        },
+        "score": 55,
+        "scores": {
+          "be": 55,
+          "fr": 55,
+          "nl": 55,
+          "world": 55,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 55,
+      "product_name": "Pâte à tartiner noisette"
+    },
+    {
+      "code": "5411146260398",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 74,
+                "origin": "en:belgium",
+                "percent": 101.34,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 74.9916,
+            "epi_value": 2,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:belgium"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 101.34,
+              "fr": 86.139,
+              "nl": 93.2328,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 15,
+              "fr": 13,
+              "nl": 14,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": 2,
+            "values": {
+              "be": 17,
+              "fr": 15,
+              "nl": 16,
+              "world": 2,
+              "_note": "trimmed: 63 country keys in the real response"
+            }
+          },
+          "packaging": {
+            "non_recyclable_and_non_biodegradable_materials": 0,
+            "packagings": [
+              {
+                "environmental_score_material_score": 0,
+                "environmental_score_shape_ratio": 0.2,
+                "material": "en:unknown",
+                "shape": "en:lid"
+              }
+            ],
+            "score": 80,
+            "value": -2,
+            "warning": "unspecified_material"
+          },
+          "production_system": {
+            "labels": [],
+            "value": 0,
+            "warning": "no_label"
+          },
+          "threatened_species": {}
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "co2_agriculture": 8.05,
+          "co2_consumption": 0,
+          "co2_distribution": 0.0209,
+          "co2_packaging": 0.49,
+          "co2_processing": 0.261,
+          "co2_total": 9.11,
+          "co2_transportation": 0.295,
+          "code": "31032",
+          "dqr": "1.5573076014188938",
+          "ef_agriculture": 0.589,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0049,
+          "ef_packaging": 0.0389,
+          "ef_processing": 0.0424,
+          "ef_total": 0.7,
+          "ef_transportation": 0.0245,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 42,
+          "version": "3.2"
+        },
+        "grade": "d",
+        "grades": {
+          "be": "c",
+          "fr": "c",
+          "nl": "c",
+          "world": "d",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "labels": 1,
+          "packagings": 1
+        },
+        "missing_data_warning": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "agribalyse_proxy_food_code": "31032",
+            "co2_agriculture": 6.8500101,
+            "co2_consumption": 0,
+            "co2_distribution": 0.017263204,
+            "co2_packaging": 0.17071537,
+            "co2_processing": 0.3052603,
+            "co2_total": 7.564940134,
+            "co2_transportation": 0.22169116,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.44346677,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0046101581,
+            "ef_packaging": 0.018565697,
+            "ef_processing": 0.047606624,
+            "ef_total": 0.5347352491,
+            "ef_transportation": 0.020486,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 51,
+            "version": "3.1.1"
+          },
+          "grade": "e",
+          "score": 21
+        },
+        "score": 42,
+        "scores": {
+          "be": 57,
+          "fr": 55,
+          "nl": 56,
+          "world": 42,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 42,
+      "product_name": "BOERINNEKE chocopasta hazelnoot"
+    },
+    {
+      "code": "8001505002799",
+      "ecoscore_data": {
+        "adjustments": {
+          "origins_of_ingredients": {
+            "aggregated_origins": [
+              {
+                "epi_score": 0,
+                "origin": "en:unknown",
+                "percent": 102.78,
+                "transportation_score": 0
+              }
+            ],
+            "epi_score": 0,
+            "epi_value": 0,
+            "origins_from_categories": [
+              "en:unknown"
+            ],
+            "origins_from_origins_field": [
+              "en:unknown"
+            ],
+            "transportation_score": 0,
+            "transportation_scores": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "transportation_value": 0,
+            "transportation_values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "value": 0,
+            "values": {
+              "be": 0,
+              "fr": 0,
+              "nl": 0,
+              "world": 0,
+              "_note": "trimmed: 63 country keys in the real response"
+            },
+            "warning": "origins_are_100_percent_unknown"
+          },
+          "packaging": {
+            "non_recyclable_and_non_biodegradable_materials": 0,
+            "packagings": [
+              {
+                "environmental_score_material_score": 81,
+                "environmental_score_shape_ratio": 1,
+                "food_contact": 1,
+                "material": "en:glass",
+                "shape": "en:pot"
+              }
+            ],
+            "score": 81,
+            "value": -2
+          },
+          "production_system": {
+            "labels": [
+              "fr:ab-agriculture-biologique",
+              "en:eu-organic"
+            ],
+            "value": 15
+          },
+          "threatened_species": {}
+        },
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "agribalyse_proxy_food_code": "31032",
+          "co2_agriculture": 8.05,
+          "co2_consumption": 0,
+          "co2_distribution": 0.0209,
+          "co2_packaging": 0.49,
+          "co2_processing": 0.261,
+          "co2_total": 9.11,
+          "co2_transportation": 0.295,
+          "code": "31032",
+          "dqr": "1.5573076014188938",
+          "ef_agriculture": 0.589,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0049,
+          "ef_packaging": 0.0389,
+          "ef_processing": 0.0424,
+          "ef_total": 0.7,
+          "ef_transportation": 0.0245,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 42,
+          "version": "3.2"
+        },
+        "grade": "c",
+        "grades": {
+          "be": "c",
+          "fr": "c",
+          "nl": "c",
+          "world": "c",
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "missing": {
+          "origins": 1
+        },
+        "missing_data_warning": 1,
+        "previous_data": {
+          "agribalyse": {
+            "agribalyse_food_code": "31032",
+            "co2_agriculture": 6.8500101,
+            "co2_consumption": 0,
+            "co2_distribution": 0.017263204,
+            "co2_packaging": 0.17071537,
+            "co2_processing": 0.3052603,
+            "co2_total": 7.564940134,
+            "co2_transportation": 0.22169116,
+            "code": "31032",
+            "dqr": "2.54",
+            "ef_agriculture": 0.44346677,
+            "ef_consumption": 0,
+            "ef_distribution": 0.0046101581,
+            "ef_packaging": 0.018565697,
+            "ef_processing": 0.047606624,
+            "ef_total": 0.5347352491,
+            "ef_transportation": 0.020486,
+            "is_beverage": 0,
+            "name_en": "Chocolate spread with hazelnuts",
+            "name_fr": "Pâte à tartiner chocolat et noisette",
+            "score": 51,
+            "version": "3.1.1"
+          },
+          "grade": "b",
+          "score": 64
+        },
+        "score": 55,
+        "scores": {
+          "be": 55,
+          "fr": 55,
+          "nl": 55,
+          "world": 55,
+          "_note": "trimmed: 63 country keys in the real response"
+        },
+        "status": "known"
+      },
+      "ecoscore_score": 55,
+      "product_name": "Nocciolata"
+    }
+  ],
+  "skip": 0
+}

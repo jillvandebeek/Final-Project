@@ -1,0 +1,75 @@
+{
+  "count": 334,
+  "page": 1,
+  "page_count": 5,
+  "page_size": 5,
+  "products": [
+    {
+      "code": "8052575090384",
+      "ecoscore_grade": "d",
+      "ecoscore_score": 42,
+      "labels_tags": [
+        "en:organic",
+        "en:eu-agriculture",
+        "en:eu-organic",
+        "en:kosher",
+        "en:no-palm-oil",
+        "en:non-eu-agriculture",
+        "en:eu-non-eu-agriculture",
+        "en:it-bio-007"
+      ],
+      "nutriscore_grade": "e",
+      "product_name": "Nocciolata cacao & hazelnootpasta Bio"
+    },
+    {
+      "code": "8052575090414",
+      "ecoscore_grade": "e",
+      "ecoscore_score": 29,
+      "labels_tags": [
+        "en:organic"
+      ],
+      "nutriscore_grade": "e",
+      "product_name": "Nocciolata intense sans lait"
+    },
+    {
+      "code": "8052575090360",
+      "ecoscore_grade": "c",
+      "ecoscore_score": 55,
+      "labels_tags": [
+        "en:organic",
+        "en:eu-agriculture",
+        "en:eu-organic",
+        "en:kosher",
+        "en:no-palm-oil",
+        "en:non-eu-agriculture",
+        "en:eu-non-eu-agriculture",
+        "en:it-bio-007"
+      ],
+      "nutriscore_grade": "e",
+      "product_name": "Nocciolata original"
+    },
+    {
+      "code": "3608580070764",
+      "ecoscore_grade": "d",
+      "ecoscore_score": 35,
+      "labels_tags": [
+        "en:no-palm-oil"
+      ],
+      "nutriscore_grade": "e",
+      "product_name": "Pates a tartiner noisettes / hazelnootpasta"
+    },
+    {
+      "code": "5410018797420",
+      "ecoscore_grade": "d",
+      "ecoscore_score": 40,
+      "labels_tags": [
+        "en:sustainable-farming",
+        "en:rainforest-alliance",
+        "en:utz-certified"
+      ],
+      "nutriscore_grade": "e",
+      "product_name": "Kwatta fondant"
+    }
+  ],
+  "skip": 0
+}

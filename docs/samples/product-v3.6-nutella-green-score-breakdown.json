@@ -1,0 +1,170 @@
+{
+  "code": "3017624010701",
+  "errors": [],
+  "product": {
+    "environmental_score_data": {
+      "adjustments": {
+        "origins_of_ingredients": {
+          "aggregated_origins": [
+            {
+              "epi_score": 0,
+              "origin": "en:unknown",
+              "percent": 100,
+              "transportation_score": 0
+            }
+          ],
+          "epi_score": 0,
+          "epi_value": -5,
+          "origins_from_categories": [
+            "en:unknown"
+          ],
+          "origins_from_origins_field": [
+            "en:unknown"
+          ],
+          "transportation_score": 0,
+          "transportation_scores": {
+            "be": 0,
+            "fr": 0,
+            "nl": 0,
+            "world": 0,
+            "_note": "trimmed: 63 country keys in the real response"
+          },
+          "transportation_value": 0,
+          "transportation_values": {
+            "be": 0,
+            "fr": 0,
+            "nl": 0,
+            "world": 0,
+            "_note": "trimmed: 63 country keys in the real response"
+          },
+          "value": -5,
+          "values": {
+            "be": -5,
+            "fr": -5,
+            "nl": -5,
+            "world": -5,
+            "_note": "trimmed: 63 country keys in the real response"
+          },
+          "warning": "origins_are_100_percent_unknown"
+        },
+        "packaging": {
+          "non_recyclable_and_non_biodegradable_materials": 0,
+          "packagings": [
+            {
+              "environmental_score_material_score": 81,
+              "environmental_score_shape_ratio": 1,
+              "food_contact": 1,
+              "material": "en:glass",
+              "shape": "en:jar"
+            }
+          ],
+          "score": 81,
+          "value": -2,
+          "warning": "unscored_shape"
+        },
+        "production_system": {
+          "labels": [],
+          "value": 0,
+          "warning": "no_label"
+        },
+        "threatened_species": {}
+      },
+      "agribalyse": {
+        "agribalyse_food_code": "31032",
+        "co2_agriculture": 8.05,
+        "co2_consumption": 0,
+        "co2_distribution": 0.0209,
+        "co2_packaging": 0.49,
+        "co2_processing": 0.261,
+        "co2_total": 9.11,
+        "co2_transportation": 0.295,
+        "code": "31032",
+        "dqr": "1.5573076014188938",
+        "ef_agriculture": 0.589,
+        "ef_consumption": 0,
+        "ef_distribution": 0.0049,
+        "ef_packaging": 0.0389,
+        "ef_processing": 0.0424,
+        "ef_total": 0.7,
+        "ef_transportation": 0.0245,
+        "is_beverage": 0,
+        "name_en": "Chocolate spread with hazelnuts",
+        "name_fr": "Pâte à tartiner chocolat et noisette",
+        "score": 42,
+        "version": "3.2"
+      },
+      "grade": "d",
+      "grades": {
+        "be": "d",
+        "fr": "d",
+        "nl": "d",
+        "world": "d",
+        "_note": "trimmed: 63 country keys in the real response"
+      },
+      "missing": {
+        "labels": 1,
+        "origins": 1,
+        "packagings": 1
+      },
+      "missing_data_warning": 1,
+      "previous_data": {
+        "agribalyse": {
+          "agribalyse_food_code": "31032",
+          "co2_agriculture": 6.8500101,
+          "co2_consumption": 0,
+          "co2_distribution": 0.017263204,
+          "co2_packaging": 0.17071537,
+          "co2_processing": 0.3052603,
+          "co2_total": 7.564940134,
+          "co2_transportation": 0.22169116,
+          "code": "31032",
+          "dqr": "2.54",
+          "ef_agriculture": 0.44346677,
+          "ef_consumption": 0,
+          "ef_distribution": 0.0046101581,
+          "ef_packaging": 0.018565697,
+          "ef_processing": 0.047606624,
+          "ef_total": 0.5347352491,
+          "ef_transportation": 0.020486,
+          "is_beverage": 0,
+          "name_en": "Chocolate spread with hazelnuts",
+          "name_fr": "Pâte à tartiner chocolat et noisette",
+          "score": 51,
+          "version": "3.1.1"
+        },
+        "grade": "d",
+        "score": 34
+      },
+      "score": 35,
+      "scores": {
+        "be": 35,
+        "fr": 35,
+        "nl": 35,
+        "world": 35,
+        "_note": "trimmed: 63 country keys in the real response"
+      },
+      "status": "known"
+    },
+    "environmental_score_grade": "d",
+    "environmental_score_score": 35,
+    "origins_tags": [],
+    "packagings": [
+      {
+        "food_contact": 1,
+        "material": {
+          "id": "en:glass"
+        },
+        "shape": {
+          "id": "en:jar"
+        }
+      }
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

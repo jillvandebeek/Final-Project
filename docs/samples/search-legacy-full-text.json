@@ -1,0 +1,54 @@
+{
+  "count": 1440,
+  "page": 1,
+  "page_count": 5,
+  "page_size": 5,
+  "products": [
+    {
+      "brands": "Ferrero, Nutella",
+      "code": "3017620422003",
+      "ecoscore_grade": "f",
+      "ecoscore_score": 12,
+      "nutriscore_grade": "e",
+      "product_name": "Nutella",
+      "quantity": "400 g e"
+    },
+    {
+      "brands": "Rigoni di Asiago",
+      "code": "8052575090230",
+      "ecoscore_grade": "d",
+      "ecoscore_score": 43,
+      "nutriscore_grade": "e",
+      "product_name": "Nocciolata",
+      "quantity": "250 g"
+    },
+    {
+      "brands": "Ferrero",
+      "code": "8000500426494",
+      "ecoscore_grade": "d",
+      "ecoscore_score": 32,
+      "nutriscore_grade": "e",
+      "product_name": "Nutella Plant-Based",
+      "quantity": "350 g"
+    },
+    {
+      "brands": "Poulain",
+      "code": "3664346312936",
+      "ecoscore_grade": "e",
+      "ecoscore_score": 22,
+      "nutriscore_grade": "e",
+      "product_name": "Pâte à tartiner aux noisettes et au cacao",
+      "quantity": "400 g"
+    },
+    {
+      "brands": "Ferrero, Nutella, Ferrero Technical Services Srl",
+      "code": "8000500082379",
+      "ecoscore_grade": "d",
+      "ecoscore_score": 33,
+      "nutriscore_grade": "e",
+      "product_name": "Nutella",
+      "quantity": "1000g"
+    }
+  ],
+  "skip": 0
+}

@@ -1,0 +1,14 @@
+{
+  "en:hazelnut-spreads": {
+    "children": [
+      "en:cocoa-and-hazelnuts-spreads"
+    ],
+    "name": {
+      "en": "Hazelnut spreads"
+    },
+    "parents": [
+      "en:sweet-spreads",
+      "fr:pates-a-tartiner"
+    ]
+  }
+}
