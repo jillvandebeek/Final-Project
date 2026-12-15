@@ -4,6 +4,9 @@
  */
 export const APP_VERSION = "0.1.0";
 
+/** Orchestrator decision (15 December 2026): project URL as contact, never a personal email. Override with OFF_USER_AGENT. */
+export const DEFAULT_USER_AGENT = "GreenCart/0.1 (https://github.com/jillvandebeek/Final-Project)";
+
 export interface ServerConfig {
   /** Sent as User-Agent on EVERY Open Food Facts call (doc 01). Format: AppName/Version (contact). */
   userAgent: string;
@@ -18,7 +21,7 @@ export interface ServerConfig {
 
 export function getConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
   return {
-    userAgent: env.OFF_USER_AGENT?.trim() || `GreenCart/${APP_VERSION} (proof of concept)`,
+    userAgent: env.OFF_USER_AGENT?.trim() || DEFAULT_USER_AGENT,
     offBaseUrl: "https://world.openfoodfacts.org",
     country: "be",
     language: "en",

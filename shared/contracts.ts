@@ -64,6 +64,12 @@ export interface AlternativesResponse {
   originalScore: number | null;
   /** 0 to MAX_ALTERNATIVES items, best first. Empty is a normal 200 result, not an error. */
   items: Alternative[];
+  /**
+   * P11 (nudge-review, orchestrator decision): true only when at least 3 other scored products were
+   * compared and none scores higher than the original. Only then may the UI say "one of the highest
+   * Green-Scores in this category among the products we found". Added by Felix, 15 December 2026.
+   */
+  amongHighest: boolean;
   meta: ResponseMeta;
 }
 

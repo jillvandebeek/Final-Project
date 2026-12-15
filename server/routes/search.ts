@@ -1,10 +1,22 @@
 /**
  * GET /api/search?q= (owner: Felix). Input is already normalised by server/router.ts.
- * Steps: cache key search:{lowercased q} -> throttle (search bucket) -> offFetch(searchUrl)
- * -> map products to ProductSummary -> jsonResponse(SearchResponse, "search").
+ * cache key search:{lowercased q} -> throttle (search bucket) -> offFetch(searchUrl) -> ProductSummary[].
+ * Wrapped in searchByName() so the backend can move to Search-a-licious later without route changes.
  */
-import { errorResponse } from "../http";
+import type { SearchResponse } from "../../shared/contracts";
+import { jsonResponse } from "../http";
+import { newDeadline } from "../off/client";
+import { searchByName } from "../off/service";
+import { failureResponse } from "./respond";
 
 export async function searchProducts(query: string): Promise<Response> {
-  return errorResponse("internal_error", `Not implemented yet: search ${query}`);
+  const res = await searchByName(query, newDeadline());
+  if (!res.ok) return failureResponse(res);
+  const body: SearchResponse = {
+    query,
+    total: res.data.total,
+    items: res.data.items,
+    meta: { fetchedAt: res.fetchedAt, stale: res.stale },
+  };
+  return jsonResponse(body, res.stale ? "staleFallback" : "search");
 }

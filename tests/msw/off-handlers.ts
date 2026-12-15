@@ -1,28 +1,29 @@
 /**
  * MSW handlers that stand in for world.openfoodfacts.org (owner: Felix).
- * Responses are the real trimmed samples in docs/samples (never copy them; import them).
- * Add cases per test with server.use(...): HTML 503, 429 then success, timeout, etc.
+ * Responses are the real trimmed samples in docs/samples, served through server/off/fixtures.ts
+ * (the same data as OFF_MODE=fixtures). Never copy fixtures; import them.
+ * Add cases per test with server.use(...): HTML 503, 429 then success, timeout, tiers, etc.
  */
 import { http, HttpResponse } from "msw";
-import nutella from "../../docs/samples/product-v3.6-nutella-basic.json";
-import biotime from "../../docs/samples/product-v3.6-biotime-organic-spread.json";
-import notFound from "../../docs/samples/product-v3.6-not-found.json";
-import legacySearch from "../../docs/samples/search-legacy-full-text.json";
-import categorySearch from "../../docs/samples/search-v2-category-and-country.json";
+import { fixtureResponse } from "../../server/off/fixtures";
 
-const OFF = "https://world.openfoodfacts.org";
+export const OFF = "https://world.openfoodfacts.org";
 
-const products: Record<string, unknown> = {
-  "3017624010701": nutella,
-  "5400141101607": biotime,
+const fromFixtures = ({ request }: { request: Request }) => {
+  const { status, body } = fixtureResponse(request.url);
+  return HttpResponse.json(body as Record<string, unknown>, { status });
 };
 
 export const offHandlers = [
-  http.get(`${OFF}/api/v3.6/product/:file`, ({ params }) => {
-    const code = String(params.file).replace(/\.json$/, "");
-    const body = products[code];
-    return body ? HttpResponse.json(body) : HttpResponse.json(notFound, { status: 404 });
-  }),
-  http.get(`${OFF}/cgi/search.pl`, () => HttpResponse.json(legacySearch)),
-  http.get(`${OFF}/api/v2/search`, () => HttpResponse.json(categorySearch)),
+  http.get(`${OFF}/api/v3.6/product/:file`, fromFixtures),
+  http.get(`${OFF}/cgi/search.pl`, fromFixtures),
+  http.get(`${OFF}/api/v2/search`, fromFixtures),
+  http.get(`${OFF}/api/v2/taxonomy`, fromFixtures),
 ];
+
+/** The HTML 503 page OFF sends to anonymous users for blocked searches (docs/03 finding 1). */
+export const loginRequiredHtml = () =>
+  new HttpResponse(
+    "<html><body>Due to heavy abuse by LLMs and scrapers, this page is only accessible to logged-in users with an Open Food Facts account.</body></html>",
+    { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
+  );
