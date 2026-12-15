@@ -12,3 +12,7 @@ Put a Markdown or text file in this folder (for example `notes-from-teacher.md`)
 
 ## Learnings
 (Short dated entries added by Nora after tasks. Example: `2026-12-20 The user prefers Dutch examples in copy reviews.`)
+* 2026-12-15 Wrote `docs/specs/nutrition-rules.md`. Guardrail decided: exclude an alternative 2+ Nutri-Score grades lower than the original; unknown / not-applicable never excluded (flagged); Nutri-Score is only the tie breaker after Green-Score, unknown sorts last; never relax the guardrail to fill the list.
+* 2026-12-15 First draft shows no allergens, NOVA or diet labels. Evidence: Bio-Time fixture has `allergens_tags: []` for a hazelnut spread.
+* 2026-12-15 Pitfalls: doc 07 product `fields` omit `nutrient_levels`; Bio-Time fixture lacks `states_tags` / `misc_tags`; Nutri-Score trademark terms and the exempt category list are not in docs 01 to 08 (flag, do not invent).
+* 2026-12-15 Badges: use `nutriscore-{grade|unknown|not-applicable}-new-{lang}.svg` (unknown/not-applicable "new" names come from the OFF tutorial, not doc 05).
