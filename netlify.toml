@@ -1,0 +1,38 @@
+# Outline by Ada (solution-architect). Owner: Nina (netlify-expert), who verifies every
+# setting against current Netlify docs and finalises headers. See docs/specs/architecture.md section 10.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# /api/* is routed by `config.path` in netlify/functions/api.ts (no redirect needed).
+# Fallback if that does not win over the SPA rule: add, ABOVE the SPA rule,
+#   [[redirects]] from = "/api/*"  to = "/.netlify/functions/api/:splat"  status = 200
+# server/router.ts accepts both path forms.
+
+# SPA fallback: client side routes (/product/:code, /basket, ...) serve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+    # Content-Security-Policy: owned by Sam (security-engineer). Images come from images.openfoodfacts.org
+    # and badges from static.openfoodfacts.org.
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
