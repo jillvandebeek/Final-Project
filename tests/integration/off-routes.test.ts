@@ -132,7 +132,8 @@ describe("GET /api/product/:code", () => {
     server.use(http.get(`${OFF}/api/v3.6/product/:file`, async () => { await delay(1000); return HttpResponse.json({}); }));
     const res = await call("/api/product/3017624010701");
     expect(res.status).toBe(503);
-    expect(((await res.json()) as ApiErrorBody).message).toContain("timed out");
+    // Public message is generic since the security review (2026-12-15); "timed out" stays in the log only.
+    expect(((await res.json()) as ApiErrorBody).error).toBe("upstream_unavailable");
     expect(seen).toHaveLength(3);
   });
 
