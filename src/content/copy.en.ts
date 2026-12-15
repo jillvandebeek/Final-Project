@@ -59,9 +59,10 @@ const plural = (n: number, one: string, other: string): string => (n === 1 ? one
 
 /** "a", "a and b", "a, b and c". */
 const joinList = (items: string[]): string => {
-  if (items.length === 0) return "";
-  if (items.length === 1) return items[0];
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+  const last = items.at(-1);
+  if (last === undefined) return "";
+  if (items.length === 1) return last;
+  return `${items.slice(0, -1).join(", ")} and ${last}`;
 };
 
 /** +20, −5, 0 */
@@ -113,7 +114,7 @@ const impactWords: Record<GreenGradeKey, string> = {
 
 const nutriLabels: Record<NutriGradeKey, string> = { a: "A", b: "B", c: "C", d: "D", e: "E" };
 
-const capitalise = (s: string): string => (s.length === 0 ? s : s[0].toUpperCase() + s.slice(1));
+const capitalise = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 const g = (grade: GreenGradeKey): string => gradeLabels[grade];
 const n = (grade: NutriGradeKey): string => nutriLabels[grade];
@@ -774,11 +775,12 @@ export const copyEn = {
       }): string => {
         const grade =
           p.fromGrade === p.toGrade ? `, same grade ${g(p.toGrade)}` : `, from ${g(p.fromGrade)} to ${g(p.toGrade)}`;
+        const first = p.labelGroups[0];
         const labels =
-          p.labelGroups.length === 0
+          first === undefined
             ? ""
             : p.labelGroups.length === 1
-              ? ` Has ${p.labelGroups[0].single}.`
+              ? ` Has ${first.single}.`
               : ` Has ${joinList(p.labelGroups.map((l) => l.name))} labels.`;
         return `Scores ${pointsText(p.gain)} higher on the Green-Score${grade}.${labels}`;
       },
@@ -892,26 +894,34 @@ export const copyEn = {
     biggestImpact: (name: string, co2Kg: number, share: number): string =>
       `${name} accounts for the largest share of the basket's estimated CO2 (about ${co2Text(co2Kg)}, ${percent(share)}).`,
 
-    /** K9 best swap (gain framing, no guilt, no CO2 promise). */
+    /**
+     * K9 best swap (gain framing, no guilt, no CO2 promise).
+     * The predicted score is always "about" (bases can differ, Otto decision 7).
+     * Example F: "Swapping Nutella for Nocciolata original, keeping 1 unit, would change the basket score
+     * from 52 to about 59 on the Green-Score (grade stays C)."
+     */
     K9: {
       title: "Biggest basket improvement",
       text: (p: {
         current: string;
         alt: string;
+        units: number;
         fromScore: number;
         toScore: number;
         fromGrade: GreenGradeKey;
         toGrade: GreenGradeKey;
       }): string => {
         const grade =
-          p.fromGrade === p.toGrade ? `grade stays ${g(p.toGrade)}` : `grade ${g(p.fromGrade)} to ${g(p.toGrade)}`;
-        return `Swapping ${p.current} for ${p.alt} would raise the basket score from ${p.fromScore} to ${p.toScore} (${grade}).`;
+          p.fromGrade === p.toGrade ? `grade stays ${g(p.toGrade)}` : `grade ${g(p.fromGrade)} to about ${g(p.toGrade)}`;
+        return `Swapping ${p.current} for ${p.alt}, keeping ${p.units} ${plural(p.units, "unit", "units")}, would change the basket score from ${p.fromScore} to about ${p.toScore} on the Green-Score (${grade}).`;
       },
       short: (fromGrade: GreenGradeKey, fromScore: number, toGrade: GreenGradeKey, toScore: number): string =>
-        `Basket goes from ${g(fromGrade)} ${fromScore} to ${g(toGrade)} ${toScore}`,
-      chip: (basketPoints: number): string => `+${basketPoints} basket ${plural(basketPoints, "point", "points")}`,
+        `Basket score from ${g(fromGrade)} ${fromScore} to about ${g(toGrade)} ${toScore}`,
+      chip: (basketPoints: number): string =>
+        `About +${basketPoints} basket ${plural(basketPoints, "point", "points")}`,
       swap: "Swap",
-      swapAria: (current: string, alt: string): string => `Swap ${current} for ${alt}`,
+      swapAria: (current: string, alt: string, units: number): string =>
+        `Swap ${current} for ${alt}, keeping ${units} ${plural(units, "unit", "units")}`,
       view: (alt: string): string => `View ${alt}`,
     },
 
@@ -970,7 +980,8 @@ export const copyEn = {
   /* ---------------------------------------------------------------- */
   toast: {
     removed: (name: string): string => `Removed ${name}`,
-    swapped: (current: string, alt: string): string => `Swapped ${current} for ${alt}`,
+    swapped: (current: string, alt: string, units: number): string =>
+      `Swapped ${current} for ${alt}, ${units} ${plural(units, "unit", "units")} kept`,
     merged: (name: string): string => `Merged with the ${name} already in your basket`,
     undo: "Undo",
     viewBasket: "View basket",
@@ -990,9 +1001,14 @@ export const copyEn = {
     restored: (name: string): string => `${name} is back in your basket.`,
     quantityChanged: (name: string, units: number, grade: GreenGradeKey | null, score: number | null): string =>
       `${name}: ${units} ${plural(units, "unit", "units")}. ${basketStatusText(grade, score)}.`,
-    swapped: (current: string, alt: string, grade: GreenGradeKey | null, score: number | null): string =>
-      `Swapped ${current} for ${alt}. ${grade !== null && score !== null ? `Basket score now ${g(grade)}, ${score}` : "No basket score yet"}.`,
+    swapped: (current: string, alt: string, units: number, grade: GreenGradeKey | null, score: number | null): string =>
+      `Swapped ${current} for ${alt}, ${units} ${plural(units, "unit", "units")} kept. ${
+        grade !== null && score !== null ? `Basket score now ${g(grade)}, ${score}` : "No basket score yet"
+      }. Undo is available.`,
     swapUndone: "Swap undone",
+    /** One neutral template for rises and drops (Otto decision 5). */
+    basketScoreChanged: (grade: GreenGradeKey | null, score: number | null): string =>
+      grade !== null && score !== null ? `Basket score now ${g(grade)}, ${score}.` : "No basket score yet.",
     scoresUpdated: (grade: GreenGradeKey, score: number): string => `Scores updated. Basket score now ${g(grade)}, ${score}.`,
     alternativesLoading: "Looking for greener options",
     alternativesFound: (count: number): string => `${count} greener ${plural(count, "option", "options")} found`,
