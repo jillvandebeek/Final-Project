@@ -16,6 +16,7 @@ Research done on 15 December 2026. Sources: the full Open Food Facts API documen
 | [06-rate-limits-polite-use-and-license.md](06-rate-limits-polite-use-and-license.md) | Rate limits, anti scraper restriction, caching, backoff, license and attribution, disclaimers |
 | [07-greencart-build-plan.md](07-greencart-build-plan.md) | **How to build GreenCart**: architecture, each feature step by step, basket scoring, data model, caching, edge cases, build order |
 | [08-live-test-log.md](08-live-test-log.md) | Every live request I made and what it showed |
+| [09-agent-team-roles-and-skills.md](09-agent-team-roles-and-skills.md) | **Agent team for the proof of concept**: meta agent, orchestrator, business, domain, design, engineering and quality roles, with their skills |
 | [samples/](samples/) | Real (trimmed) API responses |
 | [official-docs/](official-docs/) | Offline copy of every documentation page read, plus the OpenAPI files |
 
