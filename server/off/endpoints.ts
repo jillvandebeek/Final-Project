@@ -28,6 +28,7 @@ export const PRODUCT_FIELDS = [
   "environmental_score_data.grades",
   "environmental_score_data.scores",
   "nutriscore_grade",
+  "nutrition_grades",
   "nutriscore_score",
   "nutrient_levels",
   "nova_group",
@@ -47,6 +48,7 @@ export const SEARCH_FIELDS = [
   "ecoscore_grade",
   "ecoscore_score",
   "nutriscore_grade",
+  "nutrition_grades",
   "image_front_small_url",
   "labels_tags",
 ] as const;
@@ -61,6 +63,7 @@ export const ALTERNATIVES_FIELDS = [
   "ecoscore_grade",
   "ecoscore_score",
   "nutriscore_grade",
+  "nutrition_grades",
   "image_front_small_url",
   "labels_tags",
 ] as const;
@@ -98,6 +101,19 @@ export function alternativesUrl(cfg: ServerConfig, category: string, belgiumOnly
   if (belgiumOnly) u.searchParams.set("countries_tags", "en:belgium");
   u.searchParams.set("page_size", String(ALTERNATIVES_PAGE_SIZE));
   u.searchParams.set("fields", ALTERNATIVES_FIELDS.join(","));
+  return u.toString();
+}
+
+/**
+ * Category parents for alternatives tier 3 (doc 03 "Picking the category", green-score-rules 3.1).
+ * GET /api/v2/taxonomy?tagtype=categories&tags={C}&fields=name,parents,children&lc=en  (cache 7 days).
+ */
+export function taxonomyUrl(cfg: ServerConfig, category: string): string {
+  const u = new URL("/api/v2/taxonomy", cfg.offBaseUrl);
+  u.searchParams.set("tagtype", "categories");
+  u.searchParams.set("tags", category);
+  u.searchParams.set("fields", "name,parents,children");
+  u.searchParams.set("lc", cfg.language);
   return u.toString();
 }
 

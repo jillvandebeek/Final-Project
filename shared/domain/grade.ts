@@ -2,7 +2,7 @@
  * Grade helpers (owner: Ada). Pure functions, no I/O.
  * Thresholds and accepted values from docs/04-green-score.md "Grades" and docs/05.
  */
-import type { GreenGrade, NutriGrade, ScoreStatus } from "../model";
+import type { GreenDisplay, GreenGrade, NutriGrade, ScoreStatus } from "../model";
 
 export const GREEN_GRADES: readonly GreenGrade[] = ["a-plus", "a", "b", "c", "d", "e", "f"];
 export const NUTRI_GRADES: readonly NutriGrade[] = ["a", "b", "c", "d", "e"];
@@ -29,9 +29,41 @@ export function greenGradeFromScore(score: number): GreenGrade {
   return "f";
 }
 
-export function normaliseNutriGrade(value: unknown): { status: ScoreStatus; grade: NutriGrade | null } {
-  if (typeof value !== "string") return { status: "unknown", grade: null };
-  const v = value.trim().toLowerCase();
+/** green-score-rules 1.3: finite numbers, or numeric strings like "35"; anything else is null. */
+export function normaliseScore(value: unknown): number | null {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string" && /^-?\d+(\.\d+)?$/.test(value.trim())) return Number(value.trim());
+  return null;
+}
+
+/**
+ * green-score-rules 1.4: Belgian grade and score when both exist, else world grade (+ world score),
+ * else unknown. A score without a valid grade is unknown. Grade and score never mix contexts.
+ */
+export function displayGreen(input: {
+  beGrade: GreenGrade | null;
+  beScore: number | null;
+  worldGrade: GreenGrade | null;
+  worldScore: number | null;
+}): GreenDisplay {
+  if (input.beGrade !== null && input.beScore !== null) {
+    return { grade: input.beGrade, score: input.beScore, basis: "be" };
+  }
+  if (input.worldGrade !== null) return { grade: input.worldGrade, score: input.worldScore, basis: "world" };
+  return { grade: null, score: null, basis: null };
+}
+
+/**
+ * nutrition-rules 1.2: nutriscore_grade first, nutrition_grades when the first is absent, null or empty.
+ * "known" here is "graded" in nutrition-rules.md.
+ */
+export function normaliseNutriGrade(
+  value: unknown,
+  fallback?: unknown,
+): { status: ScoreStatus; grade: NutriGrade | null } {
+  const primary = typeof value === "string" && value.trim() !== "" ? value : fallback;
+  if (typeof primary !== "string") return { status: "unknown", grade: null };
+  const v = primary.trim().toLowerCase();
   if (v === "not-applicable") return { status: "not-applicable", grade: null };
   return (NUTRI_GRADES as readonly string[]).includes(v)
     ? { status: "known", grade: v as NutriGrade }

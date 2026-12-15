@@ -1,26 +1,49 @@
 /**
  * Greener alternatives logic (owner: Felix, off-data-engineer). Pure functions, no I/O.
- * Recipe: docs/03 "Recipe: greener alternatives" and docs/07 section 3.5.
- * Nutri-Score guardrail: docs/specs/nutrition-rules.md (Nora). Ranking rules:
- * docs/specs/green-score-rules.md (Sven).
+ * Rules: docs/specs/green-score-rules.md section 3 (category, tiers, MIN_GAIN_POINTS, sort, dedupe,
+ * "what is better") and docs/specs/nutrition-rules.md section 4 (guardrail, tie breaker).
+ * The route (server/routes/alternatives.ts) does the searches; these functions only decide.
  */
-import type { Alternative, ProductSummary } from "../model";
+import type { Alternative, NutriGrade, ProductSummary, ScoreStatus } from "../model";
 
-/**
- * Candidate category tags, most specific first: only "en:" tags, noise and very general
- * tags removed (doc 03 "Picking the category"). The server tries at most two searches.
- */
-export function pickCategories(_categoriesTags: readonly string[]): string[] {
-  throw new Error("Not implemented: pickCategories");
+/** green-score-rules 3.1; extend only with a note in that spec. */
+export const CATEGORY_DENYLIST: readonly string[] = [
+  "en:plant-based-foods-and-beverages",
+  "en:beverages",
+  "en:breakfasts",
+  "en:snacks",
+];
+
+/** green-score-rules 3.3 [Sven decision]. */
+export const MIN_GAIN_POINTS = 5;
+
+/** Tier 1 category: last "en:" tag not in the denylist, or null (green-score-rules 3.1). */
+export function pickCategory(_categoriesTags: readonly string[]): string | null {
+  throw new Error("Not implemented: pickCategory");
+}
+
+/** Tier 3 category: first "en:" parent not in the denylist, from the taxonomy response (green-score-rules 3.1). */
+export function pickParentCategory(_parents: readonly string[]): string | null {
+  throw new Error("Not implemented: pickParentCategory");
+}
+
+export interface AlternativeOriginal {
+  code: string;
+  name: string | null;
+  brand: string | null;
+  /** World score (green-score-rules 3.4). */
+  greenScore: number | null;
+  labels: readonly string[];
+  nutri: { status: ScoreStatus; grade: NutriGrade | null };
 }
 
 /**
- * Keep candidates with a known score strictly above the original, drop the original code,
- * deduplicate by name and brand, sort by Green-Score then Nutri-Score, return at most `limit`.
+ * Filter (score gain >= MIN_GAIN_POINTS, not the same code or name+brand, guardrail), sort
+ * (tier, score, Nutri-Score, code), dedupe by name+brand, take `limit`. Candidates accumulate over tiers.
  */
 export function rankAlternatives(
-  _original: { code: string; greenScore: number | null; labels: readonly string[] },
-  _candidates: readonly ProductSummary[],
+  _original: AlternativeOriginal,
+  _candidates: readonly { summary: ProductSummary; tier: 1 | 2 | 3 }[],
   _limit: number,
 ): Alternative[] {
   throw new Error("Not implemented: rankAlternatives");

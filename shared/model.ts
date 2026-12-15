@@ -59,11 +59,28 @@ export interface GreenAdjustments {
   threatenedSpecies: number | null;
 }
 
-export interface GreenScore {
-  status: Exclude<ScoreStatus, "not-applicable">;
-  /** environmental_score_grade ?? ecoscore_grade, normalised. null when unknown. */
+/** Which context a displayed Green-Score comes from (green-score-rules 1.4). */
+export type GreenBasis = "be" | "world";
+
+/**
+ * The grade and score the UI shows, chosen with shared/domain/grade.ts displayGreen():
+ * Belgian grade and score when both exist, else world grade and score, else nulls.
+ * Grade and score always come from the same context.
+ */
+export interface GreenDisplay {
   grade: GreenGrade | null;
-  /** environmental_score_score ?? ecoscore_score. Can be below 0 or above 100 (doc 04). */
+  score: number | null;
+  basis: GreenBasis | null;
+}
+
+export interface GreenScore {
+  /** known when display.grade is not null. */
+  status: Exclude<ScoreStatus, "not-applicable">;
+  /** What the product page and basket show (Belgian first). Alternatives compare world `score` instead. */
+  display: GreenDisplay;
+  /** World grade: environmental_score_grade ?? ecoscore_grade, normalised. null when unknown. */
+  grade: GreenGrade | null;
+  /** World score: environmental_score_score ?? ecoscore_score. Can be below 0 or above 100 (doc 04). Basis for alternatives. */
   score: number | null;
   /** environmental_score_data.scores.be (only on full product reads). */
   countryScore: number | null;
@@ -79,10 +96,14 @@ export interface GreenScore {
   warnings: string[];
   /** Keys of environmental_score_data.missing with value 1, e.g. ["labels","origins","packagings"]. */
   missing: string[];
-  /** environmental_score_data.missing_data_warning === 1: show the score as an estimate. */
+  /**
+   * Show the score as an estimate (green-score-rules 1.5): missing_data_warning === 1, or misc_tags has
+   * "en:environmental-score-missing-data-warning", or any key of environmental_score_data.missing is 1.
+   */
   estimated: boolean;
 }
 
+/** status "known" is what nutrition-rules.md calls "graded". */
 export interface NutriScore {
   status: ScoreStatus;
   grade: NutriGrade | null;
@@ -122,9 +143,9 @@ export interface Product {
   ingredientsAnalysis: string[];
   packaging: PackagingPart[];
   /**
-   * Data completeness flags used to explain missing scores (doc 04 "When there is no Green-Score").
-   * Subset of states_tags ending in "-to-be-completed" or "-completed", plus misc_tags starting with
-   * "en:environmental-score-" or "en:ecoscore-".
+   * Flags used to explain missing or estimated scores (doc 04, green-score-rules 1.5 and 1.7,
+   * nutrition-rules 1.3 and 1.4). Subset of states_tags ending in "-to-be-completed" or "-completed",
+   * plus misc_tags starting with "en:environmental-score-", "en:ecoscore-", "en:nutriscore-" or "en:nutrition-".
    */
   dataFlags: string[];
   /** https://world.openfoodfacts.org/product/{code} (attribution link, doc 06). */
@@ -143,18 +164,25 @@ export interface ProductSummary {
   quantityText: string | null;
   quantityGrams: number | null;
   image: string | null;
+  /** World grade and score only (search results carry no Belgian score). */
   green: { status: "known" | "unknown"; grade: GreenGrade | null; score: number | null };
   nutri: { status: ScoreStatus; grade: NutriGrade | null };
   labels: string[];
   offUrl: string;
 }
 
+/** Card flag from the Nutri-Score guardrail (nutrition-rules 4.1, cases G2 to G7). */
+export type NutriComparison = "one_lower" | "same" | "better" | "unknown" | "not_applicable" | "no_comparison";
+
 /** One greener alternative (GET /api/alternatives/:code). */
 export interface Alternative extends ProductSummary {
-  /** alternative.green.score minus the original product's green.score (always > 0). */
+  /** World score minus the original's world score; at least MIN_GAIN_POINTS (green-score-rules 3.3). */
   scoreGain: number;
-  /** Labels the alternative has and the original lacks, e.g. ["en:organic"]. Copy turns them into "what is better". */
+  /** Environmental labels the alternative has and the original lacks (green-score-rules 3.6). */
   extraLabels: string[];
+  /** Search tier that found it: 1 = category + Belgium, 2 = category worldwide, 3 = parent category + Belgium. */
+  tier: 1 | 2 | 3;
+  nutriComparison: NutriComparison;
 }
 
 /* ------------------------------------------------------------------ */
@@ -170,11 +198,20 @@ export interface BasketSnapshot {
   brand: string | null;
   image: string | null;
   quantityGrams: number | null;
+  /** Product.green.display (Belgian first), green-score-rules 4.1. */
   greenGrade: GreenGrade | null;
   greenScore: number | null;
+  greenBasis: GreenBasis | null;
+  /** Product.green.estimated (backlog GC-08 criterion 7). */
+  greenEstimated: boolean;
   nutriGrade: NutriGrade | null;
   /** green.baseline.co2PerKg */
   co2PerKg: number | null;
+  /**
+   * First item of the alternatives list when it was already loaded at add time, else null.
+   * Lets the basket compute the best swap (green-score-rules 4.6) without any Open Food Facts call.
+   */
+  topAlternative: { code: string; name: string | null; greenGrade: GreenGrade | null; greenScore: number } | null;
 }
 
 export interface BasketItem {
@@ -192,14 +229,27 @@ export interface StoredBasket {
   items: BasketItem[];
 }
 
-/** Output of shared/domain/basket.ts scoreBasket(). Formulas: docs/specs/green-score-rules.md. */
+/** Output of shared/domain/basket.ts scoreBasket(). Formulas: docs/specs/green-score-rules.md section 4. */
 export interface BasketScore {
-  /** Weighted average Green-Score over scored items; null when no item has a score. */
+  /** Unrounded weighted average (4.2); null when no item has a score. */
+  rawScore: number | null;
+  /** Math.round(rawScore): the number shown. */
   score: number | null;
+  /** greenGradeFromScore(score), from the rounded score. */
   grade: GreenGrade | null;
+  /** Lines, not units (4.3). */
   coverage: { scored: number; total: number };
-  /** Total kg CO2 eq over items with co2PerKg; null when none has it. */
-  co2Kg: number | null;
+  /** scored / total below 0.5 (4.3). */
+  lowCoverage: boolean;
+  /** Any scored item is estimated or uses an estimated weight (backlog GC-08). */
+  estimated: boolean;
   /** true when at least one item used the default weight because quantityGrams was missing. */
   usedDefaultWeight: boolean;
+  /** Total kg CO2 eq over items with co2PerKg (4.4); null when none has it. */
+  co2Kg: number | null;
+  co2Coverage: { withCo2: number; total: number };
+  /** co2Kg / 0.19 (4.4). */
+  carKm: number | null;
+  biggestImpact: { code: string; co2Kg: number; share: number } | null;
+  bestSwap: { code: string; alternativeCode: string; newScore: number; newGrade: GreenGrade } | null;
 }

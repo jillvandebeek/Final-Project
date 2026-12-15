@@ -42,13 +42,26 @@ export interface SearchResponse {
   meta: ResponseMeta;
 }
 
+/**
+ * Why the list looks the way it does, so the UI can pick the right intent (green-score-rules 3.1 and 3.3):
+ * - ok: MIN_ALTERNATIVES or more items
+ * - few: 1 or 2 items after all tiers
+ * - none_better: no candidate passed the filters
+ * - no_category: no usable category on the product
+ * - no_score: the original has no Green-Score, so "greener" cannot be claimed
+ */
+export type AlternativesStatus = "ok" | "few" | "none_better" | "no_category" | "no_score";
+
 export interface AlternativesResponse {
   /** Code of the original product. */
   code: string;
-  /** Category tag used for the final search, e.g. "en:hazelnut-spreads"; null when none was usable. */
+  status: AlternativesStatus;
+  /** Tier 1 category, e.g. "en:cocoa-and-hazelnuts-spreads"; null when none was usable. */
   category: string | null;
-  /** true when the Belgium filter (countries_tags=en:belgium) was kept in the final search. */
-  belgiumOnly: boolean;
+  /** Comparison basis: always "world" in the first draft (green-score-rules 3.4). */
+  basis: "world";
+  /** The original's world score, shown in the alternatives section for a like with like comparison. */
+  originalScore: number | null;
   /** 0 to MAX_ALTERNATIVES items, best first. Empty is a normal 200 result, not an error. */
   items: Alternative[];
   meta: ResponseMeta;
@@ -95,3 +108,5 @@ export const SEARCH_QUERY_MAX = 100;
 export const SEARCH_PAGE_SIZE = 20;
 export const MIN_ALTERNATIVES = 3;
 export const MAX_ALTERNATIVES = 5;
+/** Search tiers per alternatives request (green-score-rules 3.3); plus at most 1 taxonomy call for tier 3. */
+export const MAX_ALTERNATIVE_SEARCHES = 3;
