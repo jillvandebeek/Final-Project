@@ -1,38 +1,93 @@
-# Outline by Ada (solution-architect). Owner: Nina (netlify-expert), who verifies every
-# setting against current Netlify docs and finalises headers. See docs/specs/architecture.md section 10.
+# GreenCart Netlify configuration. Owner: Nina (netlify-expert).
+# Settings, verification status and the manual setup steps: docs/specs/netlify.md.
+# Values here override what is typed in the Netlify UI for build command, publish and functions.
 
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
+  # Build time only. Must satisfy package.json engines (>=22.12.0). .nvmrc says the same.
   NODE_VERSION = "22"
+  # Do NOT put OFF_USER_AGENT here: netlify.toml variables are build time only and the
+  # function reads it at run time. Set it in the Netlify UI (docs/specs/netlify.md section 3).
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# /api/* is routed by `config.path` in netlify/functions/api.ts (no redirect needed).
-# Fallback if that does not win over the SPA rule: add, ABOVE the SPA rule,
-#   [[redirects]] from = "/api/*"  to = "/.netlify/functions/api/:splat"  status = 200
-# server/router.ts accepts both path forms.
+# Local parity check: `npm run dev:netlify` (no login, no link). Netlify CLI serves on 8888
+# and starts Vite on 5173 behind it.
+[dev]
+  framework = "#custom"
+  command = "npm run dev"
+  targetPort = 5173
+  port = 8888
+  autoLaunch = false
 
-# SPA fallback: client side routes (/product/:code, /basket, ...) serve index.html.
+# ---------------------------------------------------------------------------------------
+# Routing
+# /api/* is NOT a redirect: netlify/functions/api.ts declares `config.path = "/api/*"`.
+# A function with a path is served before redirect rules, so the rules below never shadow it
+# (checked with netlify-cli dev, see docs/specs/netlify.md section 5). Do not add a
+# /.netlify/functions/api rewrite: a function with a custom path is not served there.
+#
+# SPA routes are not forced, so real files in dist/ (index.html, /assets/*) always win.
+# ---------------------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/search"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/product/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/basket"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+# Everything else: the app still renders its own "not found" screen, but with HTTP 404,
+# so a missing /assets/old-hash.js after a new deploy is a real 404 instead of HTML with 200.
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404
+
+# ---------------------------------------------------------------------------------------
+# Headers (static files). Function responses set their own headers in server/http.ts.
+# Do not set Cache-Control on "/*": matching rules for the same header are combined.
+# ---------------------------------------------------------------------------------------
 
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
-    # Content-Security-Policy: owned by Sam (security-engineer). Images come from images.openfoodfacts.org
-    # and badges from static.openfoodfacts.org.
+    # camera=(self) keeps optional barcode scanning possible; nothing else is used.
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
+    X-Frame-Options = "DENY"
+    # DRAFT by Nina, to be finalised by Sam (security-engineer).
+    # img-src: product photos (images.openfoodfacts.org) and official score badges
+    # (static.openfoodfacts.org). style-src 'unsafe-inline' is for Motion inline styles.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.openfoodfacts.org https://static.openfoodfacts.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
+# Vite puts a content hash in every file name under /assets, so they never change.
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The HTML entry must always be revalidated so a new deploy is picked up at once.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

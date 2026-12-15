@@ -28,6 +28,9 @@ export function apiDevPlugin(): Plugin {
       // Make OFF_* values from .env visible to server/config.ts (shell variables win).
       const env = loadEnv(server.config.mode, server.config.root, "OFF_");
       for (const [key, value] of Object.entries(env)) process.env[key] ??= value;
+      // Under `netlify dev` the CLI serves /api/* with the real function. Stay out of the way so a
+      // routing mistake in netlify.toml shows up there instead of being hidden by this plugin.
+      if (process.env.NETLIFY_DEV === "true") return;
       server.middlewares.use(async (req, res, next) => {
         if (!req.url?.startsWith("/api/")) return next();
         try {
