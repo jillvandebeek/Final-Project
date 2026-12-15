@@ -11,7 +11,7 @@ import { errorKind } from "@/lib/api";
 import { useDelayedFlag, useViewHeading } from "@/lib/hooks";
 import { useSearch } from "@/lib/queries";
 import { readItem, writeItem } from "@/lib/storage";
-import { GreenScoreBadge, nutriAlt, NutriScoreBadge } from "@/components/scores/badges";
+import { GreenScoreBadge, NutriScoreBadge } from "@/components/scores/badges";
 import { ApiErrorState } from "@/components/states/ApiErrorState";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -37,8 +37,6 @@ function sortItems(items: ProductSummary[], sort: Sort): ProductSummary[] {
 
 function ResultRow({ item, index, firstRef }: { item: ProductSummary; index: number; firstRef?: (el: HTMLAnchorElement | null) => void }) {
   const name = item.name ?? copy.search.R4.unnamed(item.code);
-  const greenText = item.green.grade ? copy.product.scores.greenBadgeAlt(item.green.grade) : copy.search.R2.greenUnknown;
-  const nutriText = nutriAlt(item.nutri.status, item.nutri.grade);
   return (
     <motion.li
       initial={{ opacity: 0, y: 6 }}
@@ -49,7 +47,8 @@ function ResultRow({ item, index, firstRef }: { item: ProductSummary; index: num
         ref={firstRef}
         to={`/product/${item.code}`}
         data-code={item.code}
-        aria-label={copy.search.R2.rowAria(name, item.brand, greenText, nutriText)}
+        /* Accessible name comes from the visible content (name, brand, quantity, badge alt texts) so it
+           always contains the visible label (WCAG 2.5.3). Aria, 2026-12-15. */
         onClick={() => writeItem("session", KEYS.lastResult, item.code)}
         className="surface-card flex min-h-20 items-center gap-3 p-3 transition-transform duration-[120ms] hover:-translate-y-px"
       >
@@ -184,12 +183,12 @@ export function SearchPage() {
         <>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-caption text-ink-2">{copy.search.R2.count(data.items.length, data.query)}</p>
-            <label className="flex items-center gap-2 text-caption text-ink">
+            <label className="flex flex-wrap items-center gap-2 text-caption text-ink">
               {copy.search.R2.sortLabel}
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as Sort)}
-                className="min-h-11 rounded-md border border-border-strong bg-input px-3 text-body-sm text-ink"
+                className="min-h-11 max-w-full rounded-md border border-border-strong bg-input px-3 text-body-sm text-ink"
               >
                 <option value="relevance">{copy.search.R2.sortRelevance}</option>
                 <option value="green">{copy.search.R2.sortGreenScore}</option>

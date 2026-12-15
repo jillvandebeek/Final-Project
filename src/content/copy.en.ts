@@ -175,6 +175,8 @@ export const copyEn = {
     /** Accessible name of the basket link including the count badge. */
     basketNavAria: (count: number): string =>
       count === 0 ? "Basket" : `Basket, ${count} ${plural(count, "product", "products")}`,
+    /** Visually hidden text after the visible "Basket" label; together they read "Basket, 2 products". Aria, 2026-12-15. */
+    basketNavCount: (count: number): string => `, ${count} ${plural(count, "product", "products")}`,
     backToResults: "Back to results",
     opensInNewTab: "(opens in a new tab)",
     loading: "Loading",
@@ -803,11 +805,13 @@ export const copyEn = {
       view: "View",
       viewAria: (name: string): string => `View ${name}`,
       add: "Add to basket",
-      addAria: (name: string): string => `Add ${name} to basket`,
+      /** Starts with the visible label "Add to basket" (WCAG 2.5.3 label in name). Aria, 2026-12-15. */
+      addAria: (name: string): string => `Add to basket: ${name}`,
       swap: "Swap in basket",
       /** Otto decision 6: name both products and the kept quantity. */
+      /** Starts with the visible label "Swap in basket" (WCAG 2.5.3). Aria, 2026-12-15. */
       swapAria: (current: string, alt: string, units: number): string =>
-        `Swap ${current} for ${alt} in your basket, keeping ${units} ${plural(units, "unit", "units")}`,
+        `Swap in basket: ${current} for ${alt}, keeping ${units} ${plural(units, "unit", "units")}`,
       swapped: "Swapped",
       viewBasket: "View basket",
     },
@@ -986,6 +990,8 @@ export const copyEn = {
     undo: "Undo",
     viewBasket: "View basket",
     closeAria: "Close message",
+    /** Landmark name of the toast area, so its content sits inside a region (axe "region"). Aria, 2026-12-15. */
+    regionAria: "Messages",
   },
 
   /* ---------------------------------------------------------------- */

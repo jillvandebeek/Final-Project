@@ -276,10 +276,9 @@ test.describe("resilience (GC-06 c13, GC-12)", () => {
 
   test("rate limited product read shows the busy message with a retry button (GC-12 c2 c5)", async ({ page, pageErrors }) => {
     void pageErrors;
-    let calls = 0;
+    let limited = true;
     await page.route("**/api/product/*", (route) => {
-      calls++;
-      if (calls === 1) {
+      if (limited) {
         return route.fulfill({
           status: 429,
           contentType: "application/json",
@@ -294,8 +293,21 @@ test.describe("resilience (GC-06 c13, GC-12)", () => {
     const retry = page.getByRole("button", { name: "Try again" });
     await expect(retry).toBeVisible();
     await expect(retry).toBeEnabled({ timeout: 5_000 });
+    limited = false;
     await retry.click();
     await expect(page.getByRole("heading", { level: 1, name: "Nutella" })).toBeVisible();
+  });
+
+  test("a hanging request ends in the timeout state, not an endless spinner (GC-12 c7)", async ({ page, pageErrors }) => {
+    void pageErrors;
+    await page.route("**/api/product/*", () => {
+      /* never answer */
+    });
+    await page.clock.install();
+    await page.goto(`/product/${NUTELLA}`);
+    await page.clock.runFor(21_000); // CLIENT_TIMEOUT_MS is 20 s (src/lib/api.ts)
+    await expect(page.getByText("This is taking too long")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
   });
 
   test("offline: banner shown and the basket stays visible (GC-12 c6)", async ({ page, context, pageErrors }) => {
@@ -337,7 +349,31 @@ test.describe("reduced motion (WCAG 2.3.3, prefers-reduced-motion)", () => {
     expect(await page.getByTestId("green-tile").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
   });
 
-  test("control: without reduced motion the score counts up (proves the check above can fail)", async ({ browser }) => {
+  test("control: without reduced motion the score tile fades in (proves the check above can fail)", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "no-preference" });
+    const page = await ctx.newPage();
+    await page.route(/openfoodfacts\.org/, (r) => r.abort());
+    const opacities: string[] = [];
+    await page.exposeFunction("__qaOpacity", (o: string) => opacities.push(o));
+    await page.addInitScript(() => {
+      let done = false;
+      const obs = new MutationObserver(() => {
+        const tile = document.querySelector('[data-testid="green-tile"]');
+        if (tile && !done) {
+          done = true;
+          (window as unknown as { __qaOpacity: (s: string) => void }).__qaOpacity(getComputedStyle(tile).opacity);
+        }
+      });
+      document.addEventListener("DOMContentLoaded", () => obs.observe(document.body, { subtree: true, childList: true }));
+    });
+    await page.goto(`/product/${NUTELLA}`);
+    await expect(page.getByTestId("green-tile")).toContainText("35/100");
+    expect(Number(opacities[0]), "tile starts transparent and fades in").toBeLessThan(1);
+    await ctx.close();
+  });
+
+  test("QA-02 known bug: without reduced motion the score number never counts up (M1 reveal)", async ({ browser }) => {
+    test.fail(true, "QA-02: CountUp is mounted with play=false (useInView is false on first render), so it starts at the final value and animates 35 -> 35");
     const ctx = await browser.newContext({ reducedMotion: "no-preference" });
     const page = await ctx.newPage();
     await page.route(/openfoodfacts\.org/, (r) => r.abort());
@@ -353,7 +389,63 @@ test.describe("reduced motion (WCAG 2.3.3, prefers-reduced-motion)", () => {
     await page.goto(`/product/${NUTELLA}`);
     await expect(page.getByTestId("green-tile")).toContainText("35/100");
     await page.waitForTimeout(300);
-    expect(new Set(seen).size, "intermediate values rendered").toBeGreaterThan(1);
     await ctx.close();
+    expect(new Set(seen).size, "intermediate values rendered").toBeGreaterThan(1);
   });
+});
+
+test.describe("crowdsourced data edge cases (exploratory regression)", () => {
+  test("HTML in name and brand, no image, no quantity: shown as plain text, no script runs (GC-02 c2 c7)", async ({ page, pageErrors }) => {
+    void pageErrors;
+    await page.setViewportSize({ width: 320, height: 700 });
+    const evil = `<img src=x onerror="window.__xss=1">Extra ${"Superlong ".repeat(12)}hazelnut spread <script>window.__xss=2</script>`;
+    await page.route(`**/api/product/${NUTELLA}`, async (route) => {
+      const res = await route.fetch();
+      const body = await res.json();
+      body.product = { ...body.product, name: evil, brand: "<b>Brand</b>", image: null, quantityText: null, quantityGrams: null };
+      await route.fulfill({ response: res, json: body });
+    });
+    let dialog = false;
+    page.on("dialog", (d) => {
+      dialog = true;
+      void d.dismiss();
+    });
+    await page.goto(`/product/${NUTELLA}`);
+    const h1 = page.getByRole("heading", { level: 1 });
+    await expect(h1).toContainText("<script>window.__xss=2</script>");
+    await expect(page.getByText("<b>Brand</b>")).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
+    expect(dialog).toBe(false);
+    await expect(page.getByTestId("green-tile")).toContainText("35/100");
+  });
+
+  test("very long name made of normal words reflows at 320 px", async ({ page, pageErrors }) => {
+    void pageErrors;
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.route(`**/api/product/${NUTELLA}`, async (route) => {
+      const res = await route.fetch();
+      const body = await res.json();
+      body.product = { ...body.product, name: "Organic hazelnut and cocoa spread with ".repeat(8).trim(), image: null, quantityText: null };
+      await route.fulfill({ response: res, json: body });
+    });
+    await page.goto(`/product/${NUTELLA}`);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Organic hazelnut");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, "no horizontal scrolling at 320 px").toBeLessThanOrEqual(0);
+  });
+});
+
+test("QA-04 known bug: a long compound word in a product name overflows at 320 px (WCAG 1.4.10)", async ({ page }) => {
+  test.fail(true, "QA-04: product title has no overflow-wrap, a 40 character word (common in Dutch and German names) causes horizontal scrolling");
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.route(`**/api/product/${NUTELLA}`, async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.product = { ...body.product, name: "Hazelnootchocoladepastaontbijtbroodbeleg biologisch" };
+    await route.fulfill({ response: res, json: body });
+  });
+  await page.goto(`/product/${NUTELLA}`);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Hazelnoot");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
 });

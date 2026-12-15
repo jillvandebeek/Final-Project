@@ -89,6 +89,7 @@ export function NameSearchForm({
           <Icon name="search" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-2" />
           <input
             ref={inputRef}
+            data-autofocus={autoFocus || undefined}
             id={`${id}-q`}
             type="search"
             name="q"
@@ -170,6 +171,7 @@ export function BarcodeForm({ initialValue = "", autoFocus = false }: { initialV
           <Icon name="barcode" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-2" />
           <input
             ref={inputRef}
+            data-autofocus={autoFocus || undefined}
             id={`${id}-code`}
             type="text"
             name="barcode"

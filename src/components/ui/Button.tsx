@@ -14,7 +14,8 @@ const base =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-body font-semibold transition-colors duration-[120ms] select-none disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-on-accent hover:bg-accent-strong",
+  // Transparent border: invisible normally, drawn by forced colours mode so the button keeps its edge (WCAG 1.4.11). Aria, 2026-12-15.
+  primary: "border border-transparent bg-accent text-on-accent hover:bg-accent-strong",
   secondary: "border border-border-strong bg-white/70 text-ink hover:bg-white",
   ghost: "text-accent hover:bg-accent-soft",
 };
@@ -41,7 +42,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   );
 });
 
-export function ButtonLink({ variant = "primary", className, ...props }: LinkProps & { variant?: ButtonVariant }) {
+export function ButtonLink({
+  variant = "primary",
+  className,
+  ...props
+}: LinkProps & { variant?: ButtonVariant; ref?: React.Ref<HTMLAnchorElement> }) {
   return <Link className={buttonClass(variant, className)} {...props} />;
 }
 

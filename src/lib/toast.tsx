@@ -68,8 +68,26 @@ export function ToastViewport() {
     if (back && document.contains(back)) back.focus();
   };
 
+  /**
+   * After an action (Undo) the toast unmounts with the focused button inside it. If the action did not
+   * move focus itself, return it to where it came from, or to the view heading, so it is never lost to
+   * <body> (WCAG 2.4.3). Runs after the caller's own focus effects. Aria, 2026-12-15.
+   */
+  const restoreFocusAfterAction = () => {
+    const back = returnFocus.current;
+    setTimeout(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body && document.contains(active)) return;
+      const target = back && document.contains(back) ? back : document.querySelector<HTMLElement>("[data-view-heading]");
+      target?.focus();
+    }, 50);
+  };
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-4 bottom-[calc(var(--dock-h)+12px+env(safe-area-inset-bottom))] sm:bottom-6">
+    <section
+      aria-label={current ? copy.toast.regionAria : undefined}
+      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-4 bottom-[calc(var(--dock-h)+12px+env(safe-area-inset-bottom))] sm:bottom-6"
+    >
       <AnimatePresence>
         {current && (
           <motion.div
@@ -105,6 +123,7 @@ export function ToastViewport() {
                 onClick={() => {
                   a.onClick();
                   dismiss();
+                  restoreFocusAfterAction();
                 }}
               >
                 {a.label}
@@ -121,6 +140,6 @@ export function ToastViewport() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </section>
   );
 }
