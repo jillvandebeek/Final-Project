@@ -49,6 +49,19 @@ Headers on all responses: `content-type: application/json; charset=utf-8`, **`ac
 | 27 | `/cgi/suggest.pl?tagtype=categories&term=hazelnut&lc=en` | 200 | Same list as a plain JSON array. |
 | 28 | `/api/v2/taxonomy?tagtype=categories&tags=en:hazelnut-spreads&fields=name,parents,children&lc=en` | 200 | parents `en:sweet-spreads`, `fr:pates-a-tartiner`; child `en:cocoa-and-hazelnuts-spreads`. |
 
+## Follow up checks (15 December 2026, Felix, build phase)
+
+Twelve more requests, same polite rules. Details: [specs/off-live-checks-2026-12-15.md](specs/off-live-checks-2026-12-15.md).
+
+| # | Request | Result | Finding |
+| --- | --- | --- | --- |
+| 29 | v2 search with `fields=...,ecoscore_data.scores.be,ecoscore_data.grades.be` | 200 | Dotted fields work in v2 search too. |
+| 30 | `/api/v2/taxonomy?tagtype=categories&tags=en:cocoa-and-hazelnuts-spreads&fields=name,parents,children&lc=en` | 200 | parents `en:chocolate-spreads`, `en:hazelnut-spreads`. |
+| 31 | v2 search `categories_tags=en:lentils` | 200 | A+ is sent as `a-plus`; scores up to 107. |
+| 32, 33 | v3.6 product 3175681170872 with and without `cc=be` | 200 | `environmental_score_score` follows `cc` (100 with `cc=be`, 94 without = `scores.world`). `product_quantity` can be a number. |
+| 34 to 36 | v2 category search with `page_size=50`, then 50 unencoded, then 24 | 503 HTML, 503 HTML, 200 | Large page sizes or bursts can trigger the "login required" page even without OR filters. |
+| 37 to 40 | GreenCart dev server: product, legacy search, two alternatives searches (page size 50, then 24) | 200, 200, 503 HTML, 503 HTML | The block on v2 search looks intermittent. |
+
 ## Website pages read
 
 `/green-score`, `/terms-of-use`, `/data` on world.openfoodfacts.org (copies in `official-docs/`).

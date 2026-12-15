@@ -1,10 +1,11 @@
-/** Unit tests for the alternatives rules (green-score-rules 3.9, nutrition-rules 4, nudge-review P11). */
+/** Unit tests for shared/domain/alternatives.ts (kept in server/ because they use the mapper on fixtures).
+ *  Rules: (green-score-rules 3.9, nutrition-rules 4, nudge-review P11). */
 import { describe, expect, it } from "vitest";
 import categorySearch from "../../docs/samples/search-v2-category-and-country.json";
 import sortSearch from "../../docs/samples/search-v2-sort-by-environmental-score.json";
 import nutellaBasic from "../../docs/samples/product-v3.6-nutella-basic.json";
-import type { NutriGrade, ProductSummary, ScoreStatus } from "../model";
-import { mapSearch } from "../../server/off/map";
+import type { NutriGrade, ProductSummary, ScoreStatus } from "../../shared/model";
+import { mapSearch } from "./map";
 import {
   compareNutri,
   extraLabelGroups,
@@ -14,7 +15,7 @@ import {
   rankAlternatives,
   type AlternativeCandidate,
   type AlternativeOriginal,
-} from "./alternatives";
+} from "../../shared/domain/alternatives";
 
 const nutella: AlternativeOriginal = {
   code: "3017624010701",

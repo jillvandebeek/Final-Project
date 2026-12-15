@@ -43,7 +43,7 @@ export async function handleApiRequest(req: Request): Promise<Response> {
       return await searchProducts(q);
     }
 
-    return errorResponse("not_found", "Unknown API route");
+    return errorResponse("not_found", "Unknown API route", { cache: "none" });
   } catch (err) {
     // No request dumps or personal data in logs (building-netlify-functions skill).
     console.error("api: unhandled error", err instanceof Error ? err.message : String(err));

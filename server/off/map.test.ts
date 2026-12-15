@@ -31,7 +31,7 @@ describe("mapProduct", () => {
     expect(p.nutri).toEqual({ status: "known", grade: "e", score: 31 });
     expect(p.dataFlags).toContain("en:categories-completed");
     expect(p.dataFlags).toContain("en:nutriscore-missing-fiber");
-    expect(p.dataFlags).not.toContain("en:to-be-completed".replace("en:to", "en:photos-to")); // only *-completed / *-to-be-completed
+    expect(p.dataFlags).not.toContain("en:photos-to-be-validated"); // only *-completed and *-to-be-completed states
     expect(p.dataFlags).not.toContain("en:forest-footprint-computed");
     expect(p.offUrl).toBe("https://world.openfoodfacts.org/product/3017624010701");
     expect(JSON.stringify(p)).not.toMatch(/environmental_score|ecoscore|_note/);

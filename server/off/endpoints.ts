@@ -68,7 +68,12 @@ export const ALTERNATIVES_FIELDS = [
   "labels_tags",
 ] as const;
 
-export const ALTERNATIVES_PAGE_SIZE = 50;
+/**
+ * 24, not 50: live check 15 December 2026 (docs/specs/off-live-checks-2026-12-15.md, L7 and L8) got the HTML 503
+ * "login required" page for page_size=50 and JSON for page_size=24 with an otherwise identical URL.
+ * 24 is the value in the doc 03 example request.
+ */
+export const ALTERNATIVES_PAGE_SIZE = 24;
 
 /** GET /api/v3.6/product/{code}.json?fields=...&cc=be&lc=en  (404 = not found). */
 export function productUrl(cfg: ServerConfig, code: string): string {
@@ -92,7 +97,7 @@ export function searchUrl(cfg: ServerConfig, query: string, pageSize: number): s
 }
 
 /**
- * GET /api/v2/search?categories_tags={cat}[&countries_tags=en:belgium]&page_size=50&fields=...
+ * GET /api/v2/search?categories_tags={cat}[&countries_tags=en:belgium]&page_size=24&fields=...
  * One simple filter only: no "|" OR filters, no ecoscore_tags, no sort_by (doc 03 live findings).
  */
 export function alternativesUrl(cfg: ServerConfig, category: string, belgiumOnly: boolean): string {

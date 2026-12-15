@@ -1,40 +1,243 @@
 @import "tailwindcss";
 
 /*
- * Design tokens follow shadcn/ui conventions (CSS variables mapped into Tailwind with @theme inline).
- * Placeholder values only: Iris (ui-glass-designer) owns the real palette, glass surfaces and grade colours.
+ * GreenCart design tokens (values: Iris, docs/specs/ui-visual-spec.md section 2; light theme only).
+ * Tailwind v4, CSS first. The glass fallbacks live inside each @utility so they always apply.
  */
-@custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.98 0.01 150);
-  --foreground: oklch(0.22 0.03 150);
-  --muted: oklch(0.94 0.01 150);
-  --muted-foreground: oklch(0.45 0.02 150);
-  --primary: oklch(0.52 0.13 150);
-  --primary-foreground: oklch(0.99 0 0);
-  --border: oklch(0.88 0.01 150);
-  --ring: oklch(0.52 0.13 150);
+  color-scheme: light;
+
+  --bg-base: #f3f6ef;
+  --bg-mint: #cde8d6;
+  --bg-teal: #cfe7e8;
+  --bg-sand: #f4e9d6;
+
+  --glass-regular: rgb(255 255 255 / 0.62);
+  --glass-thick: rgb(255 255 255 / 0.85);
+  --surface-solid: #f9fbf8;
+  --surface-input: rgb(255 255 255 / 0.92);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --hairline: rgb(19 37 29 / 0.1);
+  --border-strong: #6b7f75;
+
+  --ink: #13251d;
+  --ink-2: #3d5248;
+  --accent: #1f6b47;
+  --accent-strong: #185a3b;
+  --accent-soft: #ddefe3;
+  --on-accent: #ffffff;
+  --negative: #a1401f;
+  --info-bg: #e4f1f3;
+  --info-border: #9cc9cf;
+  --warn-bg: #fbf0dc;
+  --warn-border: #e2b868;
+  --focus: #0e5a8a;
+  --skeleton: rgb(19 37 29 / 0.08);
+
+  --grade-a-plus: #0a5c32;
+  --grade-a: #287a3a;
+  --grade-b: #7db33a;
+  --grade-c: #f2c230;
+  --grade-d: #ee8a2a;
+  --grade-e: #e86a3a;
+  --grade-f: #b8321f;
+  --grade-unknown: #a3aca7;
+
+  --blur-regular: 12px;
+  --blur-thick: 20px;
+
+  --gc-shadow-card: inset 0 1px 0 var(--glass-edge), 0 1px 2px rgb(19 37 29 / 0.04), 0 8px 24px -8px rgb(19 37 29 / 0.12);
+  --gc-shadow-float: inset 0 1px 0 var(--glass-edge), 0 2px 6px rgb(19 37 29 / 0.06), 0 16px 40px -10px rgb(19 37 29 / 0.2);
+
+  --header-h: 56px;
+  --dock-h: 72px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-  --radius-lg: var(--radius);
+  --color-bg-base: var(--bg-base);
+  --color-glass: var(--glass-regular);
+  --color-glass-thick: var(--glass-thick);
+  --color-surface: var(--surface-solid);
+  --color-input: var(--surface-input);
+  --color-hairline: var(--hairline);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-negative: var(--negative);
+  --color-info: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --color-warn: var(--warn-bg);
+  --color-warn-border: var(--warn-border);
+  --color-focus: var(--focus);
+  --color-skeleton: var(--skeleton);
+  --color-grade-a-plus: var(--grade-a-plus);
+  --color-grade-a: var(--grade-a);
+  --color-grade-b: var(--grade-b);
+  --color-grade-c: var(--grade-c);
+  --color-grade-d: var(--grade-d);
+  --color-grade-e: var(--grade-e);
+  --color-grade-f: var(--grade-f);
+  --color-grade-unknown: var(--grade-unknown);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.125rem;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.01em;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--font-weight: 600;
+  --text-title--letter-spacing: -0.01em;
+  --text-title-sm: 1.125rem;
+  --text-title-sm--line-height: 1.5rem;
+  --text-title-sm--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.375rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-caption--font-weight: 500;
+  --text-score: 2.125rem;
+  --text-score--line-height: 2.5rem;
+  --text-score--font-weight: 700;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-display: 2rem;
+  }
+}
+
+/* Level 0: static background on a fixed layer (no background-attachment: fixed). */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(60% 50% at 10% 0%, var(--bg-mint) 0%, transparent 70%),
+    radial-gradient(50% 45% at 95% 15%, var(--bg-teal) 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 105%, var(--bg-sand) 0%, transparent 70%);
+}
+
+/* Level 1 without blur: rows, cards, summaries. */
+@utility surface-card {
+  background: var(--glass-regular);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--gc-shadow-card);
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--surface-solid);
+  }
+}
+
+/* Level 1 with blur: one hero card per screen. */
+@utility glass-card {
+  background: var(--glass-regular);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--gc-shadow-card);
+  -webkit-backdrop-filter: blur(var(--blur-regular)) saturate(160%);
+  backdrop-filter: blur(var(--blur-regular)) saturate(160%);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--surface-solid);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Level 2: header, dock, toast. */
+@utility glass-chrome {
+  background: var(--glass-thick);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--gc-shadow-float);
+  -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(160%);
+  backdrop-filter: blur(var(--blur-thick)) saturate(160%);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--surface-solid);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-bg {
+    background-image: none;
+  }
 }
 
 @layer base {
-  body {
-    @apply bg-background text-foreground antialiased;
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    scroll-padding-bottom: calc(var(--dock-h) + 16px + env(safe-area-inset-bottom));
   }
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ring;
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-bottom: 16px;
+    }
+  }
+  body {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Programmatic focus on view headings: no ring (ux-flows 7). */
+  h1[tabindex="-1"]:focus,
+  h2[tabindex="-1"]:focus,
+  [data-focus-target]:focus {
+    outline: none;
+  }
+}
+
+/* Focus ring that stays visible on glass, on accent buttons and on photos (ui-visual-spec 7.1). */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+@keyframes gc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.skeleton-pulse {
+  animation: gc-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
   }
 }

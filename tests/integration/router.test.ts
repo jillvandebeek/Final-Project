@@ -22,6 +22,15 @@ describe("api router", () => {
     const res = await call("/api/nope");
     expect(res.status).toBe(404);
     expect(((await res.json()) as ApiErrorBody).error).toBe("not_found");
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    expect(res.headers.get("Netlify-CDN-Cache-Control")).toBeNull();
+  });
+
+  it("answers HEAD and returns JSON 405 for other methods", async () => {
+    expect((await call("/api/product/12ab", { method: "HEAD" })).status).toBe(400);
+    const res = await call("/api/search?q=ab", { method: "DELETE" });
+    expect(res.status).toBe(405);
+    expect(res.headers.get("Content-Type")).toContain("application/json");
   });
 
   it("only allows GET", async () => {
