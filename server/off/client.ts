@@ -16,7 +16,16 @@ import { takeToken, type BucketKind } from "./throttle";
 
 export type OffErrorCode = "not_found" | "rate_limited" | "upstream_unavailable";
 
-export type OffResult<T> = { ok: true; data: T } | { ok: false; error: OffErrorCode; retryAfter?: number; message: string };
+export type OffResult<T> =
+  | { ok: true; data: T }
+  | {
+      ok: false;
+      error: OffErrorCode;
+      retryAfter?: number;
+      message: string;
+      /** true when OFF answered with a non JSON page (the HTML 503 "login required" block). */
+      blocked?: boolean;
+    };
 
 export interface OffFetchOptions {
   /** Throttle bucket and log label. "product" also maps 404 to not_found. */
@@ -62,7 +71,7 @@ export function newDeadline(): number {
 
 type Attempt =
   | { kind: "ok"; data: unknown }
-  | { kind: "final"; error: OffErrorCode; message: string; retryAfter?: number }
+  | { kind: "final"; error: OffErrorCode; message: string; retryAfter?: number; blocked?: boolean }
   | { kind: "retry"; error: OffErrorCode; message: string; retryAfterMs?: number };
 
 function log(label: string, status: number | string, ms: number, attempt: number): void {
@@ -103,7 +112,7 @@ async function attemptOnce(url: string, kind: BucketKind): Promise<Attempt> {
     if (res.status === 404 && kind === "product") return { kind: "final", error: "not_found", message: "Product not found" };
     if (!isJson) {
       // HTML 503 "login required" and any other non JSON answer: do not retry (docs/03 findings 1 and 2).
-      return { kind: "final", error: "upstream_unavailable", message: `OFF answered ${res.status} without JSON` };
+      return { kind: "final", error: "upstream_unavailable", message: `OFF answered ${res.status} without JSON`, blocked: true };
     }
     if (res.status >= 500) {
       return { kind: "retry", error: "upstream_unavailable", message: `OFF answered ${res.status}`, retryAfterMs: parseRetryAfter(res.headers.get("retry-after")) };
@@ -143,7 +152,9 @@ export async function offFetch(url: string, opts: OffFetchOptions): Promise<OffR
     const result = await attemptOnce(url, opts.kind);
     log(label, result.kind === "ok" ? 200 : result.error, Date.now() - started, attempt);
     if (result.kind === "ok") return { ok: true, data: result.data };
-    if (result.kind === "final") return { ok: false, error: result.error, message: result.message, retryAfter: result.retryAfter };
+    if (result.kind === "final") {
+      return { ok: false, error: result.error, message: result.message, retryAfter: result.retryAfter, blocked: result.blocked };
+    }
     last = result;
   }
   const fail = last ?? { error: "upstream_unavailable" as const, message: "No attempt made" };

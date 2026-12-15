@@ -17,3 +17,4 @@ Put a Markdown or text file in this folder (for example `notes-from-teacher.md`)
 * 2026-12-15 Server code layout: off/client.ts (offFetch, retry, timeout), off/service.ts (cache + stale), off/fixtures.ts (shared by OFF_MODE=fixtures and MSW), off/state.ts resetOffState() for tests. Tests under shared/ must not import server/ (tsconfig.app includes shared/).
 * 2026-12-15 Other agents may run `vite` on 5173; start my own with `--port 5199 --bypass-lock` and a generic OFF_USER_AGENT, and stop only my own process.
 * 2026-12-15 Otto commits work in progress himself; never stage or commit (no `git mv`).
+* 2026-12-15 Legacy tag criteria search (`tagtype_0=categories&tag_contains_0=contains&tag_0=<slug>`) is wired as the fallback for a blocked v2 category tier, but unconfirmed live (it was blocked too). v2 worked again after a 60 s pause: the block looks burst or rate based.

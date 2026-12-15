@@ -278,11 +278,69 @@ describe("GET /api/alternatives/:code", () => {
     expect((await call("/api/alternatives/0000000000017")).status).toBe(404);
   });
 
-  it("GS-A16: HTML 503 on tier 1 gives 503 without retry", async () => {
-    server.use(http.get(`${OFF}/api/v2/search`, () => loginRequiredHtml()));
+  const legacyTag = () =>
+    seen.filter((r) => new URL(r.url).pathname === "/cgi/search.pl").map((r) => new URL(r.url).searchParams);
+
+  it("v2 HTML 503 falls back ONCE to the legacy tag search for the same tier", async () => {
+    server.use(
+      http.get(`${OFF}/api/v2/search`, () => loginRequiredHtml()),
+      http.get(`${OFF}/cgi/search.pl`, () => HttpResponse.json(v2([cand("5001", 60), cand("5002", 50), cand("5003", 45)]))),
+    );
+    const res = await call("/api/alternatives/3017624010701");
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as AlternativesResponse;
+    expect(body.status).toBe("ok");
+    expect(body.items.map((i) => i.code)).toEqual(["5001", "5002", "5003"]);
+    expect(searches()).toHaveLength(1);
+    const legacy = legacyTag();
+    expect(legacy).toHaveLength(1);
+    expect(Object.fromEntries(legacy[0]!)).toMatchObject({
+      action: "process",
+      json: "1",
+      tagtype_0: "categories",
+      tag_contains_0: "contains",
+      tag_0: "cocoa-and-hazelnuts-spreads",
+      tagtype_1: "countries",
+      tag_contains_1: "contains",
+      tag_1: "belgium",
+      page_size: "24",
+    });
+    expect(legacy[0]!.get("search_terms")).toBeNull();
+    expect(sleeps).toEqual([]);
+  });
+
+  it("the worldwide tier falls back without the country criterion", async () => {
+    server.use(
+      http.get(`${OFF}/api/v2/search`, ({ request }) =>
+        new URL(request.url).searchParams.get("countries_tags") ? HttpResponse.json(v2([cand("6001", 50)])) : loginRequiredHtml(),
+      ),
+      http.get(`${OFF}/cgi/search.pl`, () => HttpResponse.json(v2([cand("6002", 60), cand("6003", 55)]))),
+    );
+    const body = (await (await call("/api/alternatives/3017624010701")).json()) as AlternativesResponse;
+    expect(body.items.map((i) => [i.code, i.tier])).toEqual([["6001", 1], ["6002", 2], ["6003", 2]]);
+    const legacy = legacyTag();
+    expect(legacy).toHaveLength(1);
+    expect(legacy[0]!.get("tagtype_1")).toBeNull();
+  });
+
+  it("GS-A16: v2 and legacy both HTML 503 on tier 1 gives 503 upstream_unavailable, no retries", async () => {
+    server.use(
+      http.get(`${OFF}/api/v2/search`, () => loginRequiredHtml()),
+      http.get(`${OFF}/cgi/search.pl`, () => loginRequiredHtml()),
+    );
     const res = await call("/api/alternatives/3017624010701");
     expect(res.status).toBe(503);
+    expect(((await res.json()) as ApiErrorBody).error).toBe("upstream_unavailable");
     expect(searches()).toHaveLength(1);
+    expect(legacyTag()).toHaveLength(1);
+    expect(sleeps).toEqual([]);
+  });
+
+  it("no legacy fallback for a JSON 5xx (only for the HTML block)", async () => {
+    server.use(http.get(`${OFF}/api/v2/search`, () => HttpResponse.json({}, { status: 502 })));
+    expect((await call("/api/alternatives/3017624010701")).status).toBe(503);
+    expect(searches()).toHaveLength(3);
+    expect(legacyTag()).toHaveLength(0);
   });
 
   it("a failure after tier 1 returns what we have with a short cache", async () => {
@@ -290,6 +348,7 @@ describe("GET /api/alternatives/:code", () => {
       http.get(`${OFF}/api/v2/search`, ({ request }) =>
         new URL(request.url).searchParams.get("countries_tags") ? HttpResponse.json(v2([cand("4001", 50)])) : loginRequiredHtml(),
       ),
+      http.get(`${OFF}/cgi/search.pl`, () => loginRequiredHtml()),
     );
     const res = await call("/api/alternatives/3017624010701");
     const body = (await res.json()) as AlternativesResponse;

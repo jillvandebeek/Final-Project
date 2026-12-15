@@ -110,6 +110,33 @@ export function alternativesUrl(cfg: ServerConfig, category: string, belgiumOnly
 }
 
 /**
+ * Fallback for alternatives when /api/v2/search answers with the HTML "login required" page (orchestrator
+ * decision, 15 December 2026). Legacy tag criteria, doc 03 "Full text name search" and doc 07 section 3.2:
+ *   GET /cgi/search.pl?action=process&json=1&tagtype_0=categories&tag_contains_0=contains&tag_0={slug}
+ *       [&tagtype_1=countries&tag_contains_1=contains&tag_1=belgium]&page_size=24&fields=...
+ * The tag value uses the unprefixed form of the docs examples (tag_0=breakfast_cereals, tag_1=belgium).
+ * NOT CONFIRMED LIVE: the one test (off-live-checks L9) got the HTML 503 page too.
+ * Throws on a category that does not match CATEGORY_TAG_PATTERN (never build a URL from unchecked input).
+ */
+export function legacyCategoryUrl(cfg: ServerConfig, category: string, belgiumOnly: boolean): string {
+  if (!CATEGORY_TAG_PATTERN.test(category)) throw new Error("Invalid category tag");
+  const u = new URL("/cgi/search.pl", cfg.offBaseUrl);
+  u.searchParams.set("action", "process");
+  u.searchParams.set("json", "1");
+  u.searchParams.set("tagtype_0", "categories");
+  u.searchParams.set("tag_contains_0", "contains");
+  u.searchParams.set("tag_0", category.slice("en:".length));
+  if (belgiumOnly) {
+    u.searchParams.set("tagtype_1", "countries");
+    u.searchParams.set("tag_contains_1", "contains");
+    u.searchParams.set("tag_1", "belgium");
+  }
+  u.searchParams.set("page_size", String(ALTERNATIVES_PAGE_SIZE));
+  u.searchParams.set("fields", ALTERNATIVES_FIELDS.join(","));
+  return u.toString();
+}
+
+/**
  * Category parents for alternatives tier 3 (doc 03 "Picking the category", green-score-rules 3.1).
  * GET /api/v2/taxonomy?tagtype=categories&tags={C}&fields=name,parents,children&lc=en  (cache 7 days).
  */

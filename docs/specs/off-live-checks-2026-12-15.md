@@ -1,6 +1,6 @@
 # Open Food Facts live checks (15 December 2026)
 
-Owner: Felix (off-data-engineer). Requests sent from the development session to `https://world.openfoodfacts.org`, about 6 seconds apart, each with a custom User-Agent (`GreenCart/0.1 (proof of concept)`) and `fields=`. Twelve requests in total: L1 to L8 below plus the `npm run dev` checks D1 to D4. Successful responses were `content-type: application/json; charset=utf-8`; the blocked ones were `text/html`.
+Owner: Felix (off-data-engineer). Requests sent from the development session to `https://world.openfoodfacts.org`, about 6 seconds apart, each with a custom User-Agent (`GreenCart/0.1 (proof of concept)`) and `fields=`. Fifteen requests in total: L1 to L9 below plus the `npm run dev` checks D1 to D5 (D5 made 2 OFF calls). Successful responses were `content-type: application/json; charset=utf-8`; the blocked ones were `text/html`.
 
 ## Findings
 
@@ -14,6 +14,7 @@ Owner: Felix (off-data-engineer). Requests sent from the development session to 
 | L6 | alternatives tier 1 exactly as built by `alternativesUrl()` (`page_size=50`, our 11 fields, `:` and `,` percent encoded by `URLSearchParams`) | **503 HTML** | `content-type: text/html`, title "Page accessible to users with an Open Food Facts account". |
 | L7 | same as L6 with literal `:` and `,` | **503 HTML** | Encoding is not the cause. |
 | L8 | same as L6 with `page_size=24` (the doc 03 example value) | 200 JSON | count 302, 24 products. |
+| L9 | legacy tag criteria (doc 03, doc 07 3.2): `/cgi/search.pl?action=process&json=1&tagtype_0=categories&tag_contains_0=contains&tag_0=cocoa-and-hazelnuts-spreads&tagtype_1=countries&tag_contains_1=contains&tag_1=belgium&page_size=24&fields=...` (22:23:58) | **503 HTML** | The legacy tag search is blocked the same way, so the syntax and the category filtering are **still not confirmed**. |
 
 ## Consequences applied in code
 
@@ -31,7 +32,12 @@ Owner: Felix (off-data-engineer). Requests sent from the development session to 
 | D2 | `/api/search?q=nutella` | 1 legacy search | 200. total 1101, 19 items (one product without a usable code dropped), `Netlify-Vary: query=q`. |
 | D3 | `/api/alternatives/3017624010701` (page size 50) | product from cache, 1 v2 search | **503 upstream_unavailable**: OFF sent the HTML 503 page; handled as designed, 1 attempt, no retry. |
 | D4 | same after the change to page size 24 | 1 v2 search | **Still 503 HTML.** |
+| D5 | same, fresh dev server, with the legacy fallback built in (22:25, more than 60 s after L9) | 1 product read, 1 v2 search (JSON, so no fallback call) | **200, status ok, 5 tier 1 items**: Nocciolata original 55 (+20, organic), Nocciolata Intense 53 (+18), Delhaize Hazelnootpasta 50 (+15, organic and fair trade), Carrefour BIO 46 (+11), Boni 42 (+7, organic and fair trade). All Nutri-Score E, comparison `same`. |
 
 ## Open: v2 search blocked intermittently
 
-L8 (curl, page size 24) succeeded, yet D4 a minute later (Node `fetch`, page size 24) got the HTML page again. So the block is not a clean page size rule (L3 also used `page_size=50` successfully, with 4 fields). Keeping 24 is still sensible: it is the documented example and halves the response size. Candidates, all untested: a rate or burst rule per IP on `/api/v2/search` (L6, L7, L8, D3, D4 were five v2 searches within about 4 minutes), a header difference (our client sends `Accept: application/json`, curl sends `Accept: */*`), or a server side change today. docs 01 to 08 do not document any of these. I stopped at 12 requests to stay polite. Next step needs a fresh, small budget and spacing of at least a minute between v2 searches. Until then the app shows "search temporarily unavailable" for alternatives when OFF blocks, and the memory and CDN caches keep successful results for 24 h.
+L8 (curl, page size 24) succeeded, yet D4 a minute later (Node `fetch`, page size 24) got the HTML page again. So the block is not a clean page size rule (L3 also used `page_size=50` successfully, with 4 fields). Keeping 24 is still sensible: it is the documented example and halves the response size. Candidates, all untested: a rate or burst rule per IP on `/api/v2/search` (L6, L7, L8, D3, D4 were five v2 searches within about 4 minutes), a header difference (our client sends `Accept: application/json`, curl sends `Accept: */*`), or a server side change today. docs 01 to 08 do not document any of these. I stopped at 12 requests to stay polite. Next step needs a fresh, small budget and spacing of at least a minute between v2 searches. **Fallback built (orchestrator decision):** when a v2 category tier gets the HTML page, `searchCategory()` tries the same tier once through the legacy tag criteria URL (`legacyCategoryUrl()`, tag value without the `en:` prefix as in the doc examples, `tag_1=belgium` only on Belgian tiers, search bucket, same mapping). It is covered by MSW tests but unconfirmed live (L9 was blocked as well). D5 then succeeded on v2 directly, which supports the burst or rate theory over a fixed rule. Until confirmed, the app shows "search temporarily unavailable" for alternatives when OFF blocks, and the memory and CDN caches keep successful results for 24 h.
+
+## Comparison basis (orchestrator decision)
+
+Alternatives stay world versus world in the first draft. A Belgian basis (dotted `ecoscore_data.scores.be` and `grades.be` in the v2 fields, L1) is a later improvement; it would need the same fields in the legacy fallback, which is unverified.

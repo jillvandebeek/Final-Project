@@ -61,6 +61,8 @@ Twelve more requests, same polite rules. Details: [specs/off-live-checks-2026-12
 | 32, 33 | v3.6 product 3175681170872 with and without `cc=be` | 200 | `environmental_score_score` follows `cc` (100 with `cc=be`, 94 without = `scores.world`). `product_quantity` can be a number. |
 | 34 to 36 | v2 category search with `page_size=50`, then 50 unencoded, then 24 | 503 HTML, 503 HTML, 200 | Large page sizes or bursts can trigger the "login required" page even without OR filters. |
 | 37 to 40 | GreenCart dev server: product, legacy search, two alternatives searches (page size 50, then 24) | 200, 200, 503 HTML, 503 HTML | The block on v2 search looks intermittent. |
+| 41 | legacy `/cgi/search.pl` with `tagtype_0=categories ... tag_0=cocoa-and-hazelnuts-spreads&tagtype_1=countries ... tag_1=belgium&json=1` | 503 HTML | Legacy tag criteria blocked too; syntax unconfirmed. |
+| 42, 43 | GreenCart dev server `/api/alternatives/3017624010701` (product read, v2 search page size 24), 61 s later | 200, 200 | v2 search JSON again: 5 alternatives. The block depends on timing, not on the URL alone. |
 
 ## Website pages read
 

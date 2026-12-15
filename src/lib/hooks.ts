@@ -72,7 +72,6 @@ export function useViewHeading(ref: RefObject<HTMLElement | null>, title: string
     }
     if (location.hash) return; // the view focuses the anchor target itself
     ref.current?.focus({ preventScroll: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);
 
   const prevKey = useRef(stateKey);

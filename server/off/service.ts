@@ -7,7 +7,7 @@ import type { Product, ProductSummary } from "../../shared/model";
 import { getConfig } from "../config";
 import { offFetch, type OffErrorCode, type OffResult } from "./client";
 import { offCache, TTL } from "./cache";
-import { alternativesUrl, productUrl, searchUrl, taxonomyUrl } from "./endpoints";
+import { CATEGORY_TAG_PATTERN, alternativesUrl, legacyCategoryUrl, productUrl, searchUrl, taxonomyUrl } from "./endpoints";
 import { isProductNotFound, mapProduct, mapSearch, mapTaxonomyParents } from "./map";
 import { SEARCH_PAGE_SIZE } from "../../shared/contracts";
 
@@ -65,10 +65,21 @@ export function searchByName(query: string, deadline: number): Promise<Loaded<{ 
   });
 }
 
-/** Category candidates (mapped summaries); shared by every product in that category. */
+/**
+ * Category candidates (mapped summaries); shared by every product in that category.
+ * v2 search first; when it answers with the HTML "login required" page, the same tier is tried ONCE
+ * through the legacy tag criteria search (same ecoscore_* names, same mapping, same search bucket).
+ */
 export function searchCategory(category: string, belgiumOnly: boolean, deadline: number): Promise<Loaded<ProductSummary[]>> {
+  if (!CATEGORY_TAG_PATTERN.test(category)) {
+    return Promise.resolve({ ok: false, error: "upstream_unavailable", message: "Invalid category tag" });
+  }
   return cached(`alt:${category}:${belgiumOnly ? "be" : "world"}`, TTL.alternatives, async () => {
-    const res = await offFetch(alternativesUrl(getConfig(), category, belgiumOnly), { kind: "search", deadline, label: "alternatives" });
+    const cfg = getConfig();
+    let res = await offFetch(alternativesUrl(cfg, category, belgiumOnly), { kind: "search", deadline, label: "alternatives" });
+    if (!res.ok && res.blocked) {
+      res = await offFetch(legacyCategoryUrl(cfg, category, belgiumOnly), { kind: "search", deadline, label: "alternatives-legacy" });
+    }
     return then(res, (raw) => mapSearch(raw).items);
   });
 }
